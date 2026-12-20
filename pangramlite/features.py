@@ -405,6 +405,11 @@ class FeaturesOnlyDetector:
 
     name = "features"
 
+    def __init__(self, **_kwargs):
+        # device/model_path etc. are meaningless here; accepted and ignored so
+        # shared detector plumbing can forward them without breaking.
+        pass
+
     def detect(self, text: str, sentences: List[Sentence]):
         from .detectors.base import DetectionResult
 

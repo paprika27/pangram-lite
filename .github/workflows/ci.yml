@@ -32,9 +32,9 @@ jobs:
     name: syntax + features pipeline + MCP handshake
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -49,6 +49,23 @@ jobs:
 
       - name: syntax check
         run: python -m compileall -q pangramlite
+
+      - name: detector build with shared kwargs (regression)
+        run: |
+          # PANGRAMLITE_DEVICE is forwarded to every backend by serve/mcp;
+          # build() must drop it for backends without local models.
+          PANGRAMLITE_DEVICE=cpu python - <<'EOF'
+          from pangramlite.detectors import build
+
+          build("features")
+          build("openai")
+          try:
+              build("perplexity")
+              raise SystemExit("perplexity without PANGRAMLITE_GGUF should raise a clear ValueError")
+          except ValueError as e:
+              assert "PANGRAMLITE_GGUF" in str(e), e
+          print("detector build ok (device kwarg tolerated, clear gguf error)")
+          EOF
 
       - name: features-mode analyze (json + xlsx round-trip)
         run: |
@@ -89,7 +106,7 @@ jobs:
     name: docker image (cpu)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: docker/setup-buildx-action@v3
 
@@ -196,7 +213,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: docker/setup-buildx-action@v3
 
