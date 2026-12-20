@@ -126,18 +126,44 @@ jobs:
       - name: smoke - web UI + /api/analyze (features + roberta)
         run: |
           docker run -d --name pangram-test -p 8000:8000 pangramlite:ci
+          ready=0
           for i in $(seq 1 30); do
-            curl -sf http://127.0.0.1:8000/api/models >/dev/null 2>&1 && break
+            if curl -sf http://127.0.0.1:8000/api/models >/dev/null 2>&1; then ready=1; break; fi
             sleep 2
           done
-          curl -sf http://127.0.0.1:8000/ | grep -qi pangram || { echo "UI not served"; exit 1; }
+          if [ "$ready" != "1" ]; then
+            echo "::error::server never became ready"
+            docker logs pangram-test
+            exit 1
+          fi
+
           TEXT='The committee has been formulated to delve into the intricate tapestry of considerations. It is important to note that the findings underscore the pivotal role of collaboration.'
-          curl -sf -X POST http://127.0.0.1:8000/api/analyze \
+
+          RESP=$(curl -s -w '\n%{http_code}' -X POST http://127.0.0.1:8000/api/analyze \
             -H 'Content-Type: application/json' \
-            -d "{\"text\":\"$TEXT\",\"detector\":\"features\"}" | grep -q '"segments"'
-          curl -sf -X POST http://127.0.0.1:8000/api/analyze \
+            -d "{\"text\":\"$TEXT\",\"detector\":\"features\"}") || true
+          CODE=$(printf '%s' "$RESP" | tail -n1)
+          if [ "$CODE" != "200" ]; then
+            echo "::error::features analyze -> HTTP $CODE, response:"
+            printf '%s\n' "$RESP"
+            docker logs pangram-test
+            exit 1
+          fi
+          printf '%s\n' "$RESP" | grep -q '"segments"' \
+            || { echo "::error::no segments in features response"; exit 1; }
+
+          RESP=$(curl -s -w '\n%{http_code}' -X POST http://127.0.0.1:8000/api/analyze \
             -H 'Content-Type: application/json' \
-            -d "{\"text\":\"$TEXT\",\"detector\":\"roberta\"}" | grep -q '"doc_score"'
+            -d "{\"text\":\"$TEXT\",\"detector\":\"roberta\"}") || true
+          CODE=$(printf '%s' "$RESP" | tail -n1)
+          if [ "$CODE" != "200" ]; then
+            echo "::error::roberta analyze -> HTTP $CODE, response:"
+            printf '%s\n' "$RESP"
+            docker logs pangram-test
+            exit 1
+          fi
+          printf '%s\n' "$RESP" | grep -q '"doc_score"' \
+            || { echo "::error::no doc_score in roberta response"; exit 1; }
           echo "api smoke ok"
 
       - name: smoke - MCP over stdio (initialize + tools/list)

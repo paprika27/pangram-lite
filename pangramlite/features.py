@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -110,7 +111,13 @@ def syllable_estimate(word: str) -> int:
 
 def load_ai_terms(path: Optional[Path] = None) -> List[str]:
     path = path or DATA_DIR / "ai_terms.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        # degrade, don't crash: e.g. a partial deployment without data/.
+        print(f"pangram-lite: {path} not found - AI-term highlighting disabled",
+              file=sys.stderr)
+        return []
     return [t["term"] for t in data["terms"]]
 
 

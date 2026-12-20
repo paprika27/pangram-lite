@@ -38,6 +38,7 @@ COPY requirements.txt ./
 RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
  && pip install "transformers>=4.44" "accelerate>=0.33"
 COPY pangramlite ./pangramlite
+COPY data ./data
 COPY web ./web
 COPY README.md ./
 # pre-download the roberta detector (~500 MB) so first analyze works offline
@@ -59,6 +60,7 @@ FROM base AS gpu
 RUN pip install torch --index-url https://download.pytorch.org/whl/cu124 \
  && pip install "transformers>=4.44" "accelerate>=0.33" "sentence-transformers>=3.0"
 COPY pangramlite ./pangramlite
+COPY data ./data
 COPY web ./web
 COPY README.md ./
 # reuse the roberta cache baked into the cpu target
