@@ -26,7 +26,7 @@ services:
     build:
       context: .
       target: cpu
-    image: pangramlite:latest
+    image: ghcr.io/paprika27/pangram-lite:main
     ports:
       - "8000:8000"
     extra_hosts:
@@ -39,7 +39,7 @@ services:
   # at http://HOST:8001/mcp  (streamable HTTP transport)
   mcp:
     <<: *env
-    image: pangramlite:latest
+    image: ghcr.io/paprika27/pangram-lite:main
     build:
       context: .
       target: cpu
@@ -57,7 +57,7 @@ services:
   #   falcon-7b pair    ~28 GB   <- will NOT fit 8 GB
   gpu:
     <<: *env
-    image: pangramlite:gpu
+    image: ghcr.io/paprika27/pangram-lite:main-gpu
     build:
       context: .
       target: gpu
