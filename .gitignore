@@ -1,0 +1,32 @@
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# manuscripts, reports and any local analysis output - never publish
+samples/
+*.xlsx
+*.csv
+*.json.gz
+
+# launcher with local API credentials (a key-free template is committed:
+# serve_academiccloud.sh.example - copy it, add your token, keep it local)
+serve_academiccloud.sh
+
+# local secrets - real config lives here, never commit
+# (template is committed as .env.example)
+.env
+.env.*
+!.env.example
+
+# agent/session state
+.opencode-state/
+.cache/
+opencode.json
+
+# editors
+.vscode/
+.idea/

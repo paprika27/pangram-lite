@@ -1,0 +1,18 @@
+# keep the build context lean
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.git/
+.gitignore
+samples/
+*.xlsx
+*.csv
+reports/
+node_modules/
+test_*
+.claude/
+# secrets never enter the build context (template .env.example is not copied either)
+.env
+.env.*

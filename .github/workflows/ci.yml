@@ -1,0 +1,208 @@
+# CI: tests + docker images.
+#
+# Publishes two images to GHCR (amd64):
+#   ghcr.io/<owner>/<repo>:latest          cpu target  (web UI, MCP, roberta, features/openai)
+#   ghcr.io/<owner>/<repo>:latest-gpu      gpu target  (CUDA torch + sentence-transformers)
+# PRs build the cpu image and run the smoke tests without pushing.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ghcr.io/${{ github.repository }}   # metadata-action lowercases this
+
+jobs:
+  # ---------------------------------------------------------------- python
+  test:
+    name: syntax + features pipeline + MCP handshake
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: install lite deps + MCP SDK
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lite.txt mcp
+
+      - name: spaCy model
+        run: python -m spacy download en_core_web_sm
+
+      - name: syntax check
+        run: python -m compileall -q pangramlite
+
+      - name: features-mode analyze (json + xlsx round-trip)
+        run: |
+          cat > /tmp/ci_test.md <<'EOF'
+          The committee has been formulated to delve into the intricate tapestry of
+          considerations. It is important to note that the findings underscore the
+          pivotal role of collaboration. Moreover, the landscape continues to evolve,
+          and stakeholders must navigate the complexities of the ever-changing
+          environment with robust frameworks and meticulous attention to detail.
+          EOF
+          python -m pangramlite analyze /tmp/ci_test.md --no-scenes \
+              --detector features --out /tmp/ci.json
+          python - <<'EOF'
+          import json
+          r = json.load(open("/tmp/ci.json"))
+          seg = r["segments"][0]
+          assert seg["sentences"], "empty report"
+          doc = seg["doc"]
+          for key in ("burstiness", "mean_sentence_length", "ai_term_density_per_100w"):
+              assert key in doc, f"missing doc metric {key}"
+          print("features pipeline ok:", doc["n_words"], "words /", doc["n_sentences"], "sentences")
+          EOF
+          python -m pangramlite analyze /tmp/ci_test.md --no-scenes \
+              --detector features --out /tmp/ci.xlsx
+
+      - name: MCP stdio handshake (initialize + tools/list)
+        run: |
+          printf '%s\n%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | timeout 60 python -m pangramlite mcp 2>/dev/null > /tmp/mcp.out || true
+          cat /tmp/mcp.out
+          grep -q 'get_metrics_reference' /tmp/mcp.out && echo "mcp stdio handshake ok"
+
+  # ------------------------------------------------------------- docker cpu
+  docker-cpu:
+    name: docker image (cpu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: metadata (tags)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=short
+
+      - name: build cpu image (for smoke tests)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: cpu
+          platforms: linux/amd64
+          load: true
+          tags: pangramlite:ci
+          cache-from: type=gha,scope=cpu
+
+      - name: smoke - web UI + /api/analyze (features + roberta)
+        run: |
+          docker run -d --name pangram-test -p 8000:8000 pangramlite:ci
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/api/models >/dev/null 2>&1 && break
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:8000/ | grep -qi pangram || { echo "UI not served"; exit 1; }
+          TEXT='The committee has been formulated to delve into the intricate tapestry of considerations. It is important to note that the findings underscore the pivotal role of collaboration.'
+          curl -sf -X POST http://127.0.0.1:8000/api/analyze \
+            -H 'Content-Type: application/json' \
+            -d "{\"text\":\"$TEXT\",\"detector\":\"features\"}" | grep -q '"segments"'
+          curl -sf -X POST http://127.0.0.1:8000/api/analyze \
+            -H 'Content-Type: application/json' \
+            -d "{\"text\":\"$TEXT\",\"detector\":\"roberta\"}" | grep -q '"doc_score"'
+          echo "api smoke ok"
+
+      - name: smoke - MCP over stdio (initialize + tools/list)
+        run: |
+          printf '%s\n%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | docker run -i --rm pangramlite:ci python -m pangramlite mcp 2>/dev/null \
+            > /tmp/mcp.out || true
+          cat /tmp/mcp.out
+          grep -q 'get_metrics_reference' /tmp/mcp.out && echo "mcp smoke ok"
+
+      - name: publish (main/tags only)
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: cpu
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=cpu
+          cache-to: type=gha,mode=max,scope=cpu
+
+  # ------------------------------------------------------------- docker gpu
+  docker-gpu:
+    name: docker image (gpu)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: metadata (tags, -gpu suffix)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          flavor: |
+            suffix=-gpu,onlatest=true
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=short
+
+      - name: build + push gpu image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: gpu
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=gpu
+          cache-to: type=gha,mode=max,scope=gpu

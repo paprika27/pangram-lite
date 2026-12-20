@@ -1,0 +1,30 @@
+# --- core pipeline ---
+spacy>=3.7              # sentence segmentation + POS/dependency features
+#   python -m spacy download en_core_web_sm
+pandas>=2.0
+openpyxl>=3.1
+numpy>=1.26
+tqdm>=4.66
+fastapi>=0.110
+uvicorn>=0.29
+requests>=2.31         # OpenAI-compatible detector backend + advisory mode
+
+# --- optional: robust LaTeX -> text (falls back to regex without it) ---
+pylatexenc>=2.10
+
+# --- optional: readability features ---
+textstat>=0.7
+
+# --- optional: semantic coherence layer (--semantic) ---
+sentence-transformers>=3.0
+
+# --- MCP server for coding agents (python -m pangramlite mcp) ---
+mcp>=1.2
+
+# --- detector backends (pick what your hardware can run) ---
+# Binoculars / RoBERTa backends:
+torch>=2.2
+transformers>=4.44
+accelerate>=0.33
+# Local GGUF perplexity backend (uncomment if you use it):
+# llama-cpp-python>=0.2.90

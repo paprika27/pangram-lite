@@ -1,0 +1,3273 @@
+{
+  "_comment": "AI-flavoured phrases/words harvested from a large corpus of AI-generated text. 'corpus_freq' = frequency in the source corpus (kept for reference only). pangram-lite counts occurrences in the CURRENT document and thresholds on that, never on these numbers. German terms appended for DACH documents (corpus_freq 0 = added manually; matching thresholds on document frequency anyway).",
+  "terms": [
+    {
+      "term": "provide a valuable insight",
+      "corpus_freq": 468
+    },
+    {
+      "term": "left an indelible mark",
+      "corpus_freq": 317
+    },
+    {
+      "term": "play a significant role in shaping",
+      "corpus_freq": 207
+    },
+    {
+      "term": "an unwavering commitment",
+      "corpus_freq": 202
+    },
+    {
+      "term": "open a new avenue",
+      "corpus_freq": 174
+    },
+    {
+      "term": "a stark reminder",
+      "corpus_freq": 166
+    },
+    {
+      "term": "play a crucial role in determining",
+      "corpus_freq": 151
+    },
+    {
+      "term": "finding a contribution",
+      "corpus_freq": 139
+    },
+    {
+      "term": "crucial role in understanding",
+      "corpus_freq": 135
+    },
+    {
+      "term": "finding a shed light",
+      "corpus_freq": 121
+    },
+    {
+      "term": "gain a comprehensive understanding",
+      "corpus_freq": 120
+    },
+    {
+      "term": "conclusion of the study provides",
+      "corpus_freq": 119
+    },
+    {
+      "term": "a nuanced understanding",
+      "corpus_freq": 115
+    },
+    {
+      "term": "hold a significant",
+      "corpus_freq": 114
+    },
+    {
+      "term": "gain significant attention",
+      "corpus_freq": 107
+    },
+    {
+      "term": "continue to inspire",
+      "corpus_freq": 105
+    },
+    {
+      "term": "provide a comprehensive overview",
+      "corpus_freq": 104
+    },
+    {
+      "term": "finding the highlight the importance",
+      "corpus_freq": 99
+    },
+    {
+      "term": "endure a legacy",
+      "corpus_freq": 99
+    },
+    {
+      "term": "mark a significant",
+      "corpus_freq": 96
+    },
+    {
+      "term": "gain a deeper understanding",
+      "corpus_freq": 95
+    },
+    {
+      "term": "the multifaceted nature",
+      "corpus_freq": 92
+    },
+    {
+      "term": "the complex interplay",
+      "corpus_freq": 89
+    },
+    {
+      "term": "study shed light on",
+      "corpus_freq": 89
+    },
+    {
+      "term": "need to fully understand",
+      "corpus_freq": 88
+    },
+    {
+      "term": "navigate the complex",
+      "corpus_freq": 87
+    },
+    {
+      "term": "a serf reminder",
+      "corpus_freq": 85
+    },
+    {
+      "term": "the potential to revolutionize",
+      "corpus_freq": 83
+    },
+    {
+      "term": "the relentless pursuit",
+      "corpus_freq": 79
+    },
+    {
+      "term": "offer a valuable",
+      "corpus_freq": 77
+    },
+    {
+      "term": "underscore the importance",
+      "corpus_freq": 76
+    },
+    {
+      "term": "a complex multifaceted",
+      "corpus_freq": 74
+    },
+    {
+      "term": "the transformative power",
+      "corpus_freq": 74
+    },
+    {
+      "term": "today the fast pace of the world",
+      "corpus_freq": 74
+    },
+    {
+      "term": "a significant milestone",
+      "corpus_freq": 73
+    },
+    {
+      "term": "delve deeper into",
+      "corpus_freq": 72
+    },
+    {
+      "term": "provide an insight",
+      "corpus_freq": 71
+    },
+    {
+      "term": "navigate the challenge",
+      "corpus_freq": 71
+    },
+    {
+      "term": "highlight the potential",
+      "corpus_freq": 69
+    },
+    {
+      "term": "pose a significant challenge",
+      "corpus_freq": 69
+    },
+    {
+      "term": "a unique blend",
+      "corpus_freq": 68
+    },
+    {
+      "term": "a crucial development",
+      "corpus_freq": 68
+    },
+    {
+      "term": "various fields include",
+      "corpus_freq": 67
+    },
+    {
+      "term": "commitment to excellence",
+      "corpus_freq": 65
+    },
+    {
+      "term": "sent shockwaves through",
+      "corpus_freq": 65
+    },
+    {
+      "term": "emphasize the need",
+      "corpus_freq": 65
+    },
+    {
+      "term": "despite the face",
+      "corpus_freq": 65
+    },
+    {
+      "term": "understanding the fundamental",
+      "corpus_freq": 64
+    },
+    {
+      "term": "leave a lasting",
+      "corpus_freq": 63
+    },
+    {
+      "term": "gain a valuable",
+      "corpus_freq": 62
+    },
+    {
+      "term": "understand the behavior",
+      "corpus_freq": 61
+    },
+    {
+      "term": "broad implications",
+      "corpus_freq": 61
+    },
+    {
+      "term": "a prominent figure",
+      "corpus_freq": 61
+    },
+    {
+      "term": "study highlights the importance",
+      "corpus_freq": 60
+    },
+    {
+      "term": "a significant turning point",
+      "corpus_freq": 60
+    },
+    {
+      "term": "curiosity piques",
+      "corpus_freq": 59
+    },
+    {
+      "term": "today in the digital age",
+      "corpus_freq": 59
+    },
+    {
+      "term": "implication to understand",
+      "corpus_freq": 59
+    },
+    {
+      "term": "a beacon of hope",
+      "corpus_freq": 58
+    },
+    {
+      "term": "pave the way for the future",
+      "corpus_freq": 58
+    },
+    {
+      "term": "finding an important implication",
+      "corpus_freq": 57
+    },
+    {
+      "term": "understand the complexity",
+      "corpus_freq": 57
+    },
+    {
+      "term": "meticulous attention to",
+      "corpus_freq": 57
+    },
+    {
+      "term": "add a layer",
+      "corpus_freq": 57
+    },
+    {
+      "term": "the legacy of life",
+      "corpus_freq": 56
+    },
+    {
+      "term": "identify the area of improvement",
+      "corpus_freq": 56
+    },
+    {
+      "term": "aim to explore",
+      "corpus_freq": 56
+    },
+    {
+      "term": "highlight the need",
+      "corpus_freq": 55
+    },
+    {
+      "term": "provide the text",
+      "corpus_freq": 55
+    },
+    {
+      "term": "conclusion of the study demonstrates",
+      "corpus_freq": 55
+    },
+    {
+      "term": "a multifaceted approach",
+      "corpus_freq": 55
+    },
+    {
+      "term": "provide a framework to understand",
+      "corpus_freq": 55
+    },
+    {
+      "term": "present a unique challenge",
+      "corpus_freq": 55
+    },
+    {
+      "term": "highlight the significance",
+      "corpus_freq": 54
+    },
+    {
+      "term": "add depth to",
+      "corpus_freq": 54
+    },
+    {
+      "term": "a significant stride",
+      "corpus_freq": 53
+    },
+    {
+      "term": "gain an insight",
+      "corpus_freq": 53
+    },
+    {
+      "term": "underscore the need",
+      "corpus_freq": 52
+    },
+    {
+      "term": "the importance to consider",
+      "corpus_freq": 52
+    },
+    {
+      "term": "offer a unique perspective",
+      "corpus_freq": 52
+    },
+    {
+      "term": "contribute to understanding",
+      "corpus_freq": 52
+    },
+    {
+      "term": "a significant implication",
+      "corpus_freq": 52
+    },
+    {
+      "term": "despite the challenge faced",
+      "corpus_freq": 52
+    },
+    {
+      "term": "enhances the understanding",
+      "corpus_freq": 51
+    },
+    {
+      "term": "make an informed decision in regard to",
+      "corpus_freq": 50
+    },
+    {
+      "term": "the target intervention",
+      "corpus_freq": 50
+    },
+    {
+      "term": "require a careful consideration",
+      "corpus_freq": 49
+    },
+    {
+      "term": "essential to recognize",
+      "corpus_freq": 48
+    },
+    {
+      "term": "validate the finding",
+      "corpus_freq": 48
+    },
+    {
+      "term": "vital role in shaping",
+      "corpus_freq": 47
+    },
+    {
+      "term": "sense of camaraderie",
+      "corpus_freq": 47
+    },
+    {
+      "term": "influence various factors",
+      "corpus_freq": 47
+    },
+    {
+      "term": "make a challenge",
+      "corpus_freq": 46
+    },
+    {
+      "term": "unwavering support",
+      "corpus_freq": 46
+    },
+    {
+      "term": "importance of the address",
+      "corpus_freq": 46
+    },
+    {
+      "term": "a significant step forward",
+      "corpus_freq": 46
+    },
+    {
+      "term": "add an extra layer",
+      "corpus_freq": 45
+    },
+    {
+      "term": "address the root cause",
+      "corpus_freq": 44
+    },
+    {
+      "term": "a profound implication",
+      "corpus_freq": 44
+    },
+    {
+      "term": "contributes to understanding",
+      "corpus_freq": 44
+    },
+    {
+      "term": "casting a warm",
+      "corpus_freq": 400
+    },
+    {
+      "term": "'s gaze",
+      "corpus_freq": 100
+    },
+    {
+      "term": "'d learned",
+      "corpus_freq": 100
+    },
+    {
+      "term": "'s voice",
+      "corpus_freq": 90
+    },
+    {
+      "term": "like a physical",
+      "corpus_freq": 40
+    },
+    {
+      "term": "his voice tight",
+      "corpus_freq": 40
+    },
+    {
+      "term": "constant reminder",
+      "corpus_freq": 30
+    },
+    {
+      "term": "grind size",
+      "corpus_freq": 30
+    },
+    {
+      "term": "frantic energy",
+      "corpus_freq": 30
+    },
+    {
+      "term": "'s reflection",
+      "corpus_freq": 30
+    },
+    {
+      "term": "'s jaw",
+      "corpus_freq": 30
+    },
+    {
+      "term": "voice a mix",
+      "corpus_freq": 30
+    },
+    {
+      "term": "'d always",
+      "corpus_freq": 30
+    },
+    {
+      "term": "'d seen",
+      "corpus_freq": 30
+    },
+    {
+      "term": "'t just",
+      "corpus_freq": 30
+    },
+    {
+      "term": "warmth spread",
+      "corpus_freq": 20
+    },
+    {
+      "term": "her voice thick",
+      "corpus_freq": 20
+    },
+    {
+      "term": "'s how",
+      "corpus_freq": 20
+    },
+    {
+      "term": "genuine curiosity",
+      "corpus_freq": 20
+    },
+    {
+      "term": "with practiced",
+      "corpus_freq": 20
+    },
+    {
+      "term": "temperature control is",
+      "corpus_freq": 20
+    },
+    {
+      "term": "glow over",
+      "corpus_freq": 80
+    },
+    {
+      "term": "with a quiet",
+      "corpus_freq": 10
+    },
+    {
+      "term": "his resolve",
+      "corpus_freq": 10
+    },
+    {
+      "term": "steady rhythm",
+      "corpus_freq": 10
+    },
+    {
+      "term": "'s growing",
+      "corpus_freq": 10
+    },
+    {
+      "term": "'t always",
+      "corpus_freq": 10
+    },
+    {
+      "term": "glow on",
+      "corpus_freq": 10
+    },
+    {
+      "term": "'s not about",
+      "corpus_freq": 10
+    },
+    {
+      "term": "amidst",
+      "corpus_freq": 70
+    },
+    {
+      "term": "to mitigate",
+      "corpus_freq": 9
+    },
+    {
+      "term": "lukewarm",
+      "corpus_freq": 8
+    },
+    {
+      "term": "scent",
+      "corpus_freq": 9
+    },
+    {
+      "term": "making it",
+      "corpus_freq": 8
+    },
+    {
+      "term": "perfect for",
+      "corpus_freq": 8
+    },
+    {
+      "term": "heavy in",
+      "corpus_freq": 7
+    },
+    {
+      "term": "defensiveness",
+      "corpus_freq": 10
+    },
+    {
+      "term": "for targeted",
+      "corpus_freq": 10
+    },
+    {
+      "term": "aim",
+      "corpus_freq": 50
+    },
+    {
+      "term": "aims",
+      "corpus_freq": 45
+    },
+    {
+      "term": "aspect",
+      "corpus_freq": 60
+    },
+    {
+      "term": "challenges",
+      "corpus_freq": 120
+    },
+    {
+      "term": "change",
+      "corpus_freq": 100
+    },
+    {
+      "term": "climate",
+      "corpus_freq": 80
+    },
+    {
+      "term": "community",
+      "corpus_freq": 90
+    },
+    {
+      "term": "compel",
+      "corpus_freq": 30
+    },
+    {
+      "term": "compelling",
+      "corpus_freq": 50
+    },
+    {
+      "term": "compels",
+      "corpus_freq": 25
+    },
+    {
+      "term": "complexities",
+      "corpus_freq": 70
+    },
+    {
+      "term": "complexity",
+      "corpus_freq": 80
+    },
+    {
+      "term": "component",
+      "corpus_freq": 40
+    },
+    {
+      "term": "comprehensive",
+      "corpus_freq": 65
+    },
+    {
+      "term": "confront",
+      "corpus_freq": 35
+    },
+    {
+      "term": "confrontation",
+      "corpus_freq": 30
+    },
+    {
+      "term": "confrontational",
+      "corpus_freq": 20
+    },
+    {
+      "term": "confrontations",
+      "corpus_freq": 25
+    },
+    {
+      "term": "confronts",
+      "corpus_freq": 30
+    },
+    {
+      "term": "deep",
+      "corpus_freq": 90
+    },
+    {
+      "term": "deepens",
+      "corpus_freq": 40
+    },
+    {
+      "term": "deeper",
+      "corpus_freq": 85
+    },
+    {
+      "term": "deepest",
+      "corpus_freq": 30
+    },
+    {
+      "term": "deeply",
+      "corpus_freq": 75
+    },
+    {
+      "term": "delve",
+      "corpus_freq": 50
+    },
+    {
+      "term": "delve/dive",
+      "corpus_freq": 45
+    },
+    {
+      "term": "delves",
+      "corpus_freq": 40
+    },
+    {
+      "term": "depth",
+      "corpus_freq": 80
+    },
+    {
+      "term": "development",
+      "corpus_freq": 110
+    },
+    {
+      "term": "diverse",
+      "corpus_freq": 55
+    },
+    {
+      "term": "draw",
+      "corpus_freq": 60
+    },
+    {
+      "term": "drawn",
+      "corpus_freq": 50
+    },
+    {
+      "term": "draws",
+      "corpus_freq": 55
+    },
+    {
+      "term": "dreams",
+      "corpus_freq": 40
+    },
+    {
+      "term": "dynamics",
+      "corpus_freq": 50
+    },
+    {
+      "term": "elegant",
+      "corpus_freq": 30
+    },
+    {
+      "term": "elevate",
+      "corpus_freq": 40
+    },
+    {
+      "term": "elevates",
+      "corpus_freq": 35
+    },
+    {
+      "term": "elucidate",
+      "corpus_freq": 30
+    },
+    {
+      "term": "elucidates",
+      "corpus_freq": 25
+    },
+    {
+      "term": "elucidatory",
+      "corpus_freq": 20
+    },
+    {
+      "term": "elusiveness",
+      "corpus_freq": 25
+    },
+    {
+      "term": "embark",
+      "corpus_freq": 40
+    },
+    {
+      "term": "embarks",
+      "corpus_freq": 35
+    },
+    {
+      "term": "embodies",
+      "corpus_freq": 50
+    },
+    {
+      "term": "embodiment",
+      "corpus_freq": 45
+    },
+    {
+      "term": "embodiments",
+      "corpus_freq": 40
+    },
+    {
+      "term": "embody",
+      "corpus_freq": 40
+    },
+    {
+      "term": "embrace",
+      "corpus_freq": 80
+    },
+    {
+      "term": "embraces",
+      "corpus_freq": 75
+    },
+    {
+      "term": "empower",
+      "corpus_freq": 60
+    },
+    {
+      "term": "emulate",
+      "corpus_freq": 30
+    },
+    {
+      "term": "emulates",
+      "corpus_freq": 25
+    },
+    {
+      "term": "enact",
+      "corpus_freq": 35
+    },
+    {
+      "term": "endeavor",
+      "corpus_freq": 45
+    },
+    {
+      "term": "endeavors",
+      "corpus_freq": 40
+    },
+    {
+      "term": "endurance",
+      "corpus_freq": 50
+    },
+    {
+      "term": "endure",
+      "corpus_freq": 70
+    },
+    {
+      "term": "engage",
+      "corpus_freq": 60
+    },
+    {
+      "term": "enhance",
+      "corpus_freq": 75
+    },
+    {
+      "term": "enlightenment",
+      "corpus_freq": 30
+    },
+    {
+      "term": "enlightenments",
+      "corpus_freq": 25
+    },
+    {
+      "term": "enlightens",
+      "corpus_freq": 35
+    },
+    {
+      "term": "entwine",
+      "corpus_freq": 25
+    },
+    {
+      "term": "entwines",
+      "corpus_freq": 20
+    },
+    {
+      "term": "environment",
+      "corpus_freq": 100
+    },
+    {
+      "term": "era",
+      "corpus_freq": 50
+    },
+    {
+      "term": "eras",
+      "corpus_freq": 45
+    },
+    {
+      "term": "espouse",
+      "corpus_freq": 30
+    },
+    {
+      "term": "espouses",
+      "corpus_freq": 25
+    },
+    {
+      "term": "evoke",
+      "corpus_freq": 50
+    },
+    {
+      "term": "evokes",
+      "corpus_freq": 45
+    },
+    {
+      "term": "exacerbate",
+      "corpus_freq": 35
+    },
+    {
+      "term": "exacerbates",
+      "corpus_freq": 30
+    },
+    {
+      "term": "exemplifies",
+      "corpus_freq": 40
+    },
+    {
+      "term": "exploration",
+      "corpus_freq": 70
+    },
+    {
+      "term": "explorations",
+      "corpus_freq": 65
+    },
+    {
+      "term": "exploratory",
+      "corpus_freq": 60
+    },
+    {
+      "term": "explore",
+      "corpus_freq": 120
+    },
+    {
+      "term": "explores",
+      "corpus_freq": 110
+    },
+    {
+      "term": "facet",
+      "corpus_freq": 50
+    },
+    {
+      "term": "facets",
+      "corpus_freq": 45
+    },
+    {
+      "term": "foster",
+      "corpus_freq": 70
+    },
+    {
+      "term": "fosters",
+      "corpus_freq": 65
+    },
+    {
+      "term": "grapple",
+      "corpus_freq": 40
+    },
+    {
+      "term": "grapples",
+      "corpus_freq": 35
+    },
+    {
+      "term": "groundwork",
+      "corpus_freq": 30
+    },
+    {
+      "term": "harness",
+      "corpus_freq": 45
+    },
+    {
+      "term": "health",
+      "corpus_freq": 90
+    },
+    {
+      "term": "hidden",
+      "corpus_freq": 50
+    },
+    {
+      "term": "highlight",
+      "corpus_freq": 80
+    },
+    {
+      "term": "highlights",
+      "corpus_freq": 75
+    },
+    {
+      "term": "illuminate",
+      "corpus_freq": 60
+    },
+    {
+      "term": "illuminates",
+      "corpus_freq": 55
+    },
+    {
+      "term": "illumination",
+      "corpus_freq": 50
+    },
+    {
+      "term": "imperative",
+      "corpus_freq": 40
+    },
+    {
+      "term": "imperatives",
+      "corpus_freq": 35
+    },
+    {
+      "term": "importance",
+      "corpus_freq": 130
+    },
+    {
+      "term": "innovate",
+      "corpus_freq": 70
+    },
+    {
+      "term": "innovates",
+      "corpus_freq": 65
+    },
+    {
+      "term": "innovation",
+      "corpus_freq": 100
+    },
+    {
+      "term": "innovator",
+      "corpus_freq": 40
+    },
+    {
+      "term": "innovators",
+      "corpus_freq": 35
+    },
+    {
+      "term": "insight",
+      "corpus_freq": 110
+    },
+    {
+      "term": "insightful",
+      "corpus_freq": 80
+    },
+    {
+      "term": "insights",
+      "corpus_freq": 130
+    },
+    {
+      "term": "insignificant",
+      "corpus_freq": 20
+    },
+    {
+      "term": "inspiration",
+      "corpus_freq": 70
+    },
+    {
+      "term": "inspirations",
+      "corpus_freq": 65
+    },
+    {
+      "term": "inspire",
+      "corpus_freq": 90
+    },
+    {
+      "term": "inspires",
+      "corpus_freq": 85
+    },
+    {
+      "term": "integrate",
+      "corpus_freq": 50
+    },
+    {
+      "term": "interplay",
+      "corpus_freq": 60
+    },
+    {
+      "term": "interplayed",
+      "corpus_freq": 20
+    },
+    {
+      "term": "interplays",
+      "corpus_freq": 55
+    },
+    {
+      "term": "intertwine",
+      "corpus_freq": 40
+    },
+    {
+      "term": "intertwines",
+      "corpus_freq": 35
+    },
+    {
+      "term": "intricacies",
+      "corpus_freq": 50
+    },
+    {
+      "term": "intricate",
+      "corpus_freq": 60
+    },
+    {
+      "term": "jeopardizing",
+      "corpus_freq": 20
+    },
+    {
+      "term": "journey",
+      "corpus_freq": 80
+    },
+    {
+      "term": "kaleidoscope",
+      "corpus_freq": 25
+    },
+    {
+      "term": "kaleidoscopes",
+      "corpus_freq": 20
+    },
+    {
+      "term": "key",
+      "corpus_freq": 100
+    },
+    {
+      "term": "landscape",
+      "corpus_freq": 50
+    },
+    {
+      "term": "landscapes",
+      "corpus_freq": 45
+    },
+    {
+      "term": "lens",
+      "corpus_freq": 30
+    },
+    {
+      "term": "life",
+      "corpus_freq": 150
+    },
+    {
+      "term": "manifold",
+      "corpus_freq": 25
+    },
+    {
+      "term": "meaningful",
+      "corpus_freq": 70
+    },
+    {
+      "term": "meticulousness",
+      "corpus_freq": 30
+    },
+    {
+      "term": "moreover",
+      "corpus_freq": 40
+    },
+    {
+      "term": "navigate",
+      "corpus_freq": 90
+    },
+    {
+      "term": "navigates",
+      "corpus_freq": 85
+    },
+    {
+      "term": "notes",
+      "corpus_freq": 30
+    },
+    {
+      "term": "nuance",
+      "corpus_freq": 60
+    },
+    {
+      "term": "nuances",
+      "corpus_freq": 55
+    },
+    {
+      "term": "offering",
+      "corpus_freq": 40
+    },
+    {
+      "term": "paramount",
+      "corpus_freq": 35
+    },
+    {
+      "term": "pivot",
+      "corpus_freq": 40
+    },
+    {
+      "term": "pivotal",
+      "corpus_freq": 70
+    },
+    {
+      "term": "pivots",
+      "corpus_freq": 35
+    },
+    {
+      "term": "poignancy",
+      "corpus_freq": 30
+    },
+    {
+      "term": "poignant",
+      "corpus_freq": 40
+    },
+    {
+      "term": "possibilities",
+      "corpus_freq": 80
+    },
+    {
+      "term": "potent",
+      "corpus_freq": 35
+    },
+    {
+      "term": "profound",
+      "corpus_freq": 90
+    },
+    {
+      "term": "quest",
+      "corpus_freq": 40
+    },
+    {
+      "term": "quirky",
+      "corpus_freq": 25
+    },
+    {
+      "term": "readers",
+      "corpus_freq": 50
+    },
+    {
+      "term": "realm",
+      "corpus_freq": 60
+    },
+    {
+      "term": "realms",
+      "corpus_freq": 55
+    },
+    {
+      "term": "reimagine",
+      "corpus_freq": 45
+    },
+    {
+      "term": "reimagines",
+      "corpus_freq": 40
+    },
+    {
+      "term": "relentless",
+      "corpus_freq": 70
+    },
+    {
+      "term": "relentlessness",
+      "corpus_freq": 30
+    },
+    {
+      "term": "resonance",
+      "corpus_freq": 40
+    },
+    {
+      "term": "resonate",
+      "corpus_freq": 60
+    },
+    {
+      "term": "resonates",
+      "corpus_freq": 55
+    },
+    {
+      "term": "reveal",
+      "corpus_freq": 70
+    },
+    {
+      "term": "reveals",
+      "corpus_freq": 65
+    },
+    {
+      "term": "reverberate",
+      "corpus_freq": 30
+    },
+    {
+      "term": "reverberates",
+      "corpus_freq": 25
+    },
+    {
+      "term": "revolution",
+      "corpus_freq": 50
+    },
+    {
+      "term": "revolutionizes",
+      "corpus_freq": 45
+    },
+    {
+      "term": "roadmap",
+      "corpus_freq": 35
+    },
+    {
+      "term": "robust",
+      "corpus_freq": 40
+    },
+    {
+      "term": "role",
+      "corpus_freq": 100
+    },
+    {
+      "term": "scheme",
+      "corpus_freq": 25
+    },
+    {
+      "term": "seamless",
+      "corpus_freq": 40
+    },
+    {
+      "term": "seamlessness",
+      "corpus_freq": 30
+    },
+    {
+      "term": "seek",
+      "corpus_freq": 80
+    },
+    {
+      "term": "seeks",
+      "corpus_freq": 75
+    },
+    {
+      "term": "shape",
+      "corpus_freq": 90
+    },
+    {
+      "term": "showcase",
+      "corpus_freq": 50
+    },
+    {
+      "term": "showcases",
+      "corpus_freq": 45
+    },
+    {
+      "term": "significance",
+      "corpus_freq": 110
+    },
+    {
+      "term": "straightforward",
+      "corpus_freq": 30
+    },
+    {
+      "term": "strive",
+      "corpus_freq": 70
+    },
+    {
+      "term": "strives",
+      "corpus_freq": 65
+    },
+    {
+      "term": "support",
+      "corpus_freq": 80
+    },
+    {
+      "term": "symphony",
+      "corpus_freq": 25
+    },
+    {
+      "term": "tailor",
+      "corpus_freq": 30
+    },
+    {
+      "term": "tapestries",
+      "corpus_freq": 40
+    },
+    {
+      "term": "tapestry",
+      "corpus_freq": 50
+    },
+    {
+      "term": "tempest",
+      "corpus_freq": 20
+    },
+    {
+      "term": "testament",
+      "corpus_freq": 80
+    },
+    {
+      "term": "testaments",
+      "corpus_freq": 45
+    },
+    {
+      "term": "timeless",
+      "corpus_freq": 80
+    },
+    {
+      "term": "timelessness",
+      "corpus_freq": 30
+    },
+    {
+      "term": "tireless",
+      "corpus_freq": 40
+    },
+    {
+      "term": "toolkit",
+      "corpus_freq": 30
+    },
+    {
+      "term": "transcend",
+      "corpus_freq": 45
+    },
+    {
+      "term": "transcendence",
+      "corpus_freq": 35
+    },
+    {
+      "term": "transcendent",
+      "corpus_freq": 30
+    },
+    {
+      "term": "transcends",
+      "corpus_freq": 40
+    },
+    {
+      "term": "transformative",
+      "corpus_freq": 70
+    },
+    {
+      "term": "underlies",
+      "corpus_freq": 30
+    },
+    {
+      "term": "underline",
+      "corpus_freq": 50
+    },
+    {
+      "term": "underlines",
+      "corpus_freq": 45
+    },
+    {
+      "term": "undermine",
+      "corpus_freq": 40
+    },
+    {
+      "term": "undermines",
+      "corpus_freq": 35
+    },
+    {
+      "term": "underpin",
+      "corpus_freq": 30
+    },
+    {
+      "term": "underscore",
+      "corpus_freq": 60
+    },
+    {
+      "term": "underscores",
+      "corpus_freq": 100
+    },
+    {
+      "term": "undervalues",
+      "corpus_freq": 20
+    },
+    {
+      "term": "unleash",
+      "corpus_freq": 50
+    },
+    {
+      "term": "unleashes",
+      "corpus_freq": 45
+    },
+    {
+      "term": "unlock",
+      "corpus_freq": 60
+    },
+    {
+      "term": "unlocks",
+      "corpus_freq": 55
+    },
+    {
+      "term": "unravel",
+      "corpus_freq": 40
+    },
+    {
+      "term": "unravels",
+      "corpus_freq": 35
+    },
+    {
+      "term": "value",
+      "corpus_freq": 120
+    },
+    {
+      "term": "values",
+      "corpus_freq": 115
+    },
+    {
+      "term": "vast",
+      "corpus_freq": 70
+    },
+    {
+      "term": "versatile",
+      "corpus_freq": 40
+    },
+    {
+      "term": "versatility",
+      "corpus_freq": 35
+    },
+    {
+      "term": "vibrant",
+      "corpus_freq": 80
+    },
+    {
+      "term": "vital",
+      "corpus_freq": 80
+    },
+    {
+      "term": "vitalize",
+      "corpus_freq": 25
+    },
+    {
+      "term": "vivid",
+      "corpus_freq": 50
+    },
+    {
+      "term": "weave",
+      "corpus_freq": 45
+    },
+    {
+      "term": "whimsy",
+      "corpus_freq": 20
+    },
+    {
+      "term": "wove",
+      "corpus_freq": 30
+    },
+    {
+      "term": "aimed",
+      "corpus_freq": 45
+    },
+    {
+      "term": "aiming",
+      "corpus_freq": 40
+    },
+    {
+      "term": "capturing",
+      "corpus_freq": 50
+    },
+    {
+      "term": "confronted",
+      "corpus_freq": 60
+    },
+    {
+      "term": "confronting",
+      "corpus_freq": 55
+    },
+    {
+      "term": "consider",
+      "corpus_freq": 100
+    },
+    {
+      "term": "crafted",
+      "corpus_freq": 30
+    },
+    {
+      "term": "curated",
+      "corpus_freq": 25
+    },
+    {
+      "term": "deepen",
+      "corpus_freq": 70
+    },
+    {
+      "term": "deepened",
+      "corpus_freq": 65
+    },
+    {
+      "term": "deepening",
+      "corpus_freq": 60
+    },
+    {
+      "term": "delved",
+      "corpus_freq": 50
+    },
+    {
+      "term": "delving",
+      "corpus_freq": 45
+    },
+    {
+      "term": "drawing",
+      "corpus_freq": 55
+    },
+    {
+      "term": "elevated",
+      "corpus_freq": 40
+    },
+    {
+      "term": "elevating",
+      "corpus_freq": 35
+    },
+    {
+      "term": "elucidated",
+      "corpus_freq": 30
+    },
+    {
+      "term": "elucidating",
+      "corpus_freq": 25
+    },
+    {
+      "term": "embarked",
+      "corpus_freq": 40
+    },
+    {
+      "term": "embarking",
+      "corpus_freq": 35
+    },
+    {
+      "term": "embodied",
+      "corpus_freq": 50
+    },
+    {
+      "term": "embodying",
+      "corpus_freq": 45
+    },
+    {
+      "term": "embraced",
+      "corpus_freq": 75
+    },
+    {
+      "term": "embracing",
+      "corpus_freq": 70
+    },
+    {
+      "term": "emulated",
+      "corpus_freq": 25
+    },
+    {
+      "term": "endeavored",
+      "corpus_freq": 40
+    },
+    {
+      "term": "endeavoring",
+      "corpus_freq": 35
+    },
+    {
+      "term": "endured",
+      "corpus_freq": 65
+    },
+    {
+      "term": "enduring",
+      "corpus_freq": 60
+    },
+    {
+      "term": "enhanced",
+      "corpus_freq": 70
+    },
+    {
+      "term": "enhancing",
+      "corpus_freq": 65
+    },
+    {
+      "term": "enlighten",
+      "corpus_freq": 35
+    },
+    {
+      "term": "enlightened",
+      "corpus_freq": 40
+    },
+    {
+      "term": "enlightening",
+      "corpus_freq": 35
+    },
+    {
+      "term": "ensure",
+      "corpus_freq": 80
+    },
+    {
+      "term": "entwined",
+      "corpus_freq": 20
+    },
+    {
+      "term": "entwining",
+      "corpus_freq": 15
+    },
+    {
+      "term": "espoused",
+      "corpus_freq": 25
+    },
+    {
+      "term": "espousing",
+      "corpus_freq": 20
+    },
+    {
+      "term": "esteemed",
+      "corpus_freq": 30
+    },
+    {
+      "term": "evoked",
+      "corpus_freq": 45
+    },
+    {
+      "term": "evoking",
+      "corpus_freq": 40
+    },
+    {
+      "term": "evolving",
+      "corpus_freq": 50
+    },
+    {
+      "term": "exacerbated",
+      "corpus_freq": 30
+    },
+    {
+      "term": "exacerbating",
+      "corpus_freq": 25
+    },
+    {
+      "term": "exemplify",
+      "corpus_freq": 35
+    },
+    {
+      "term": "exemplifying",
+      "corpus_freq": 30
+    },
+    {
+      "term": "explored",
+      "corpus_freq": 110
+    },
+    {
+      "term": "exploring",
+      "corpus_freq": 105
+    },
+    {
+      "term": "faceted",
+      "corpus_freq": 40
+    },
+    {
+      "term": "fostered",
+      "corpus_freq": 65
+    },
+    {
+      "term": "fostering",
+      "corpus_freq": 60
+    },
+    {
+      "term": "grappled",
+      "corpus_freq": 35
+    },
+    {
+      "term": "grappling",
+      "corpus_freq": 30
+    },
+    {
+      "term": "groundbreaking",
+      "corpus_freq": 90
+    },
+    {
+      "term": "guiding",
+      "corpus_freq": 40
+    },
+    {
+      "term": "highlighted",
+      "corpus_freq": 70
+    },
+    {
+      "term": "highlighting",
+      "corpus_freq": 65
+    },
+    {
+      "term": "improve",
+      "corpus_freq": 80
+    },
+    {
+      "term": "innovated",
+      "corpus_freq": 60
+    },
+    {
+      "term": "innovating",
+      "corpus_freq": 55
+    },
+    {
+      "term": "inspired",
+      "corpus_freq": 85
+    },
+    {
+      "term": "inspiring",
+      "corpus_freq": 80
+    },
+    {
+      "term": "interplaying",
+      "corpus_freq": 50
+    },
+    {
+      "term": "intertwined",
+      "corpus_freq": 35
+    },
+    {
+      "term": "intertwining",
+      "corpus_freq": 30
+    },
+    {
+      "term": "multifaceted",
+      "corpus_freq": 60
+    },
+    {
+      "term": "navigated",
+      "corpus_freq": 80
+    },
+    {
+      "term": "navigating",
+      "corpus_freq": 75
+    },
+    {
+      "term": "partaking",
+      "corpus_freq": 25
+    },
+    {
+      "term": "pivoted",
+      "corpus_freq": 30
+    },
+    {
+      "term": "pivoting",
+      "corpus_freq": 25
+    },
+    {
+      "term": "reimagined",
+      "corpus_freq": 40
+    },
+    {
+      "term": "reimagining",
+      "corpus_freq": 35
+    },
+    {
+      "term": "resonating",
+      "corpus_freq": 55
+    },
+    {
+      "term": "revealed",
+      "corpus_freq": 65
+    },
+    {
+      "term": "revealing",
+      "corpus_freq": 60
+    },
+    {
+      "term": "reverberated",
+      "corpus_freq": 25
+    },
+    {
+      "term": "reverberating",
+      "corpus_freq": 20
+    },
+    {
+      "term": "revitalize",
+      "corpus_freq": 30
+    },
+    {
+      "term": "revolutionize",
+      "corpus_freq": 45
+    },
+    {
+      "term": "revolutionized",
+      "corpus_freq": 40
+    },
+    {
+      "term": "revolutionizing",
+      "corpus_freq": 35
+    },
+    {
+      "term": "seeking",
+      "corpus_freq": 75
+    },
+    {
+      "term": "showcased",
+      "corpus_freq": 45
+    },
+    {
+      "term": "showcasing",
+      "corpus_freq": 60
+    },
+    {
+      "term": "strived",
+      "corpus_freq": 60
+    },
+    {
+      "term": "striving",
+      "corpus_freq": 55
+    },
+    {
+      "term": "structured",
+      "corpus_freq": 35
+    },
+    {
+      "term": "transcended",
+      "corpus_freq": 40
+    },
+    {
+      "term": "transcending",
+      "corpus_freq": 35
+    },
+    {
+      "term": "underlining",
+      "corpus_freq": 50
+    },
+    {
+      "term": "underlying",
+      "corpus_freq": 100
+    },
+    {
+      "term": "undermining",
+      "corpus_freq": 35
+    },
+    {
+      "term": "underpinning",
+      "corpus_freq": 30
+    },
+    {
+      "term": "underscoring",
+      "corpus_freq": 55
+    },
+    {
+      "term": "understanding",
+      "corpus_freq": 140
+    },
+    {
+      "term": "undervalued",
+      "corpus_freq": 20
+    },
+    {
+      "term": "undervaluing",
+      "corpus_freq": 15
+    },
+    {
+      "term": "uninspiring",
+      "corpus_freq": 10
+    },
+    {
+      "term": "unleashing",
+      "corpus_freq": 45
+    },
+    {
+      "term": "unlocking",
+      "corpus_freq": 55
+    },
+    {
+      "term": "unraveling",
+      "corpus_freq": 35
+    },
+    {
+      "term": "valued",
+      "corpus_freq": 110
+    },
+    {
+      "term": "valuing",
+      "corpus_freq": 105
+    },
+    {
+      "term": "weaving",
+      "corpus_freq": 50
+    },
+    {
+      "term": "aimless",
+      "corpus_freq": 20
+    },
+    {
+      "term": "authentic",
+      "corpus_freq": 70
+    },
+    {
+      "term": "commendable",
+      "corpus_freq": 30
+    },
+    {
+      "term": "complex",
+      "corpus_freq": 120
+    },
+    {
+      "term": "creative",
+      "corpus_freq": 90
+    },
+    {
+      "term": "critical",
+      "corpus_freq": 100
+    },
+    {
+      "term": "crucial",
+      "corpus_freq": 130
+    },
+    {
+      "term": "dynamic",
+      "corpus_freq": 80
+    },
+    {
+      "term": "elucidative",
+      "corpus_freq": 25
+    },
+    {
+      "term": "elusive",
+      "corpus_freq": 40
+    },
+    {
+      "term": "endurable",
+      "corpus_freq": 30
+    },
+    {
+      "term": "essential",
+      "corpus_freq": 110
+    },
+    {
+      "term": "exemplary",
+      "corpus_freq": 40
+    },
+    {
+      "term": "explorational",
+      "corpus_freq": 30
+    },
+    {
+      "term": "explorative",
+      "corpus_freq": 25
+    },
+    {
+      "term": "grand",
+      "corpus_freq": 50
+    },
+    {
+      "term": "indelible",
+      "corpus_freq": 35
+    },
+    {
+      "term": "innovative",
+      "corpus_freq": 100
+    },
+    {
+      "term": "inspirational",
+      "corpus_freq": 80
+    },
+    {
+      "term": "invaluable",
+      "corpus_freq": 60
+    },
+    {
+      "term": "meticulous",
+      "corpus_freq": 50
+    },
+    {
+      "term": "nonconfrontational",
+      "corpus_freq": 20
+    },
+    {
+      "term": "notable",
+      "corpus_freq": 70
+    },
+    {
+      "term": "nuanced",
+      "corpus_freq": 80
+    },
+    {
+      "term": "powerful",
+      "corpus_freq": 110
+    },
+    {
+      "term": "professional",
+      "corpus_freq": 60
+    },
+    {
+      "term": "rich",
+      "corpus_freq": 70
+    },
+    {
+      "term": "significant",
+      "corpus_freq": 150
+    },
+    {
+      "term": "sustainable",
+      "corpus_freq": 80
+    },
+    {
+      "term": "underlined",
+      "corpus_freq": 40
+    },
+    {
+      "term": "undermined",
+      "corpus_freq": 35
+    },
+    {
+      "term": "underpinned",
+      "corpus_freq": 30
+    },
+    {
+      "term": "underscored",
+      "corpus_freq": 55
+    },
+    {
+      "term": "undervalue",
+      "corpus_freq": 20
+    },
+    {
+      "term": "uninspired",
+      "corpus_freq": 10
+    },
+    {
+      "term": "unleashed",
+      "corpus_freq": 45
+    },
+    {
+      "term": "unlocked",
+      "corpus_freq": 55
+    },
+    {
+      "term": "unraveled",
+      "corpus_freq": 35
+    },
+    {
+      "term": "valuable",
+      "corpus_freq": 140
+    },
+    {
+      "term": "whimsical",
+      "corpus_freq": 25
+    },
+    {
+      "term": "additionally",
+      "corpus_freq": 80
+    },
+    {
+      "term": "aimlessly",
+      "corpus_freq": 20
+    },
+    {
+      "term": "aptly",
+      "corpus_freq": 30
+    },
+    {
+      "term": "creatively",
+      "corpus_freq": 85
+    },
+    {
+      "term": "critically",
+      "corpus_freq": 90
+    },
+    {
+      "term": "crucially",
+      "corpus_freq": 120
+    },
+    {
+      "term": "dynamically",
+      "corpus_freq": 75
+    },
+    {
+      "term": "elusively",
+      "corpus_freq": 35
+    },
+    {
+      "term": "embracingly",
+      "corpus_freq": 25
+    },
+    {
+      "term": "endurably",
+      "corpus_freq": 30
+    },
+    {
+      "term": "enduringly",
+      "corpus_freq": 25
+    },
+    {
+      "term": "indelibly",
+      "corpus_freq": 30
+    },
+    {
+      "term": "insightfully",
+      "corpus_freq": 70
+    },
+    {
+      "term": "insignificantly",
+      "corpus_freq": 10
+    },
+    {
+      "term": "intricately",
+      "corpus_freq": 50
+    },
+    {
+      "term": "invaluably",
+      "corpus_freq": 55
+    },
+    {
+      "term": "mere",
+      "corpus_freq": 40
+    },
+    {
+      "term": "merely",
+      "corpus_freq": 35
+    },
+    {
+      "term": "meticulously",
+      "corpus_freq": 45
+    },
+    {
+      "term": "notably",
+      "corpus_freq": 65
+    },
+    {
+      "term": "pivotally",
+      "corpus_freq": 35
+    },
+    {
+      "term": "poignantly",
+      "corpus_freq": 40
+    },
+    {
+      "term": "powerfully",
+      "corpus_freq": 100
+    },
+    {
+      "term": "profoundly",
+      "corpus_freq": 85
+    },
+    {
+      "term": "relentlessly",
+      "corpus_freq": 65
+    },
+    {
+      "term": "seamlessly",
+      "corpus_freq": 50
+    },
+    {
+      "term": "significantly",
+      "corpus_freq": 140
+    },
+    {
+      "term": "successfully",
+      "corpus_freq": 90
+    },
+    {
+      "term": "timelessly",
+      "corpus_freq": 55
+    },
+    {
+      "term": "tirelessly",
+      "corpus_freq": 70
+    },
+    {
+      "term": "underly",
+      "corpus_freq": 20
+    },
+    {
+      "term": "vibrantly",
+      "corpus_freq": 55
+    },
+    {
+      "term": "vividly",
+      "corpus_freq": 50
+    },
+    {
+      "term": "woven",
+      "corpus_freq": 40
+    },
+    {
+      "term": "about the potential",
+      "corpus_freq": 70
+    },
+    {
+      "term": "additionally, we",
+      "corpus_freq": 60
+    },
+    {
+      "term": "advancements",
+      "corpus_freq": 80
+    },
+    {
+      "term": "adversity",
+      "corpus_freq": 50
+    },
+    {
+      "term": "advocate for",
+      "corpus_freq": 60
+    },
+    {
+      "term": "ai language",
+      "corpus_freq": 100
+    },
+    {
+      "term": "ai language model",
+      "corpus_freq": 90
+    },
+    {
+      "term": "any potential",
+      "corpus_freq": 80
+    },
+    {
+      "term": "anyone looking",
+      "corpus_freq": 65
+    },
+    {
+      "term": "anyone looking for",
+      "corpus_freq": 60
+    },
+    {
+      "term": "anyone with information",
+      "corpus_freq": 50
+    },
+    {
+      "term": "appreciation for",
+      "corpus_freq": 70
+    },
+    {
+      "term": "are committed",
+      "corpus_freq": 80
+    },
+    {
+      "term": "are committed to",
+      "corpus_freq": 75
+    },
+    {
+      "term": "are urging",
+      "corpus_freq": 50
+    },
+    {
+      "term": "as a reminder",
+      "corpus_freq": 90
+    },
+    {
+      "term": "as an ai",
+      "corpus_freq": 110
+    },
+    {
+      "term": "as the days",
+      "corpus_freq": 40
+    },
+    {
+      "term": "as we verb the topic",
+      "corpus_freq": 30
+    },
+    {
+      "term": "been met",
+      "corpus_freq": 50
+    },
+    {
+      "term": "been met with",
+      "corpus_freq": 45
+    },
+    {
+      "term": "best regards",
+      "corpus_freq": 80
+    },
+    {
+      "term": "bustling",
+      "corpus_freq": 30
+    },
+    {
+      "term": "can help to",
+      "corpus_freq": 90
+    },
+    {
+      "term": "can vary",
+      "corpus_freq": 50
+    },
+    {
+      "term": "captivating",
+      "corpus_freq": 60
+    },
+    {
+      "term": "cautionary tale",
+      "corpus_freq": 40
+    },
+    {
+      "term": "commitment to",
+      "corpus_freq": 100
+    },
+    {
+      "term": "connect with",
+      "corpus_freq": 80
+    },
+    {
+      "term": "consult with",
+      "corpus_freq": 70
+    },
+    {
+      "term": "couldn't help",
+      "corpus_freq": 60
+    },
+    {
+      "term": "couldn't shake",
+      "corpus_freq": 50
+    },
+    {
+      "term": "crucial for",
+      "corpus_freq": 110
+    },
+    {
+      "term": "crucial role",
+      "corpus_freq": 120
+    },
+    {
+      "term": "crucial role in",
+      "corpus_freq": 115
+    },
+    {
+      "term": "dedication",
+      "corpus_freq": 90
+    },
+    {
+      "term": "dedication to",
+      "corpus_freq": 85
+    },
+    {
+      "term": "deeper understanding",
+      "corpus_freq": 130
+    },
+    {
+      "term": "despite these",
+      "corpus_freq": 70
+    },
+    {
+      "term": "email finds",
+      "corpus_freq": 50
+    },
+    {
+      "term": "email finds you",
+      "corpus_freq": 45
+    },
+    {
+      "term": "emphasizing",
+      "corpus_freq": 80
+    },
+    {
+      "term": "enigmatic",
+      "corpus_freq": 40
+    },
+    {
+      "term": "expressed his",
+      "corpus_freq": 50
+    },
+    {
+      "term": "expressed their",
+      "corpus_freq": 45
+    },
+    {
+      "term": "expressing their",
+      "corpus_freq": 40
+    },
+    {
+      "term": "factors, including",
+      "corpus_freq": 70
+    },
+    {
+      "term": "feel a sense",
+      "corpus_freq": 60
+    },
+    {
+      "term": "felt a sense",
+      "corpus_freq": 55
+    },
+    {
+      "term": "financial advisor",
+      "corpus_freq": 30
+    },
+    {
+      "term": "findings suggest",
+      "corpus_freq": 80
+    },
+    {
+      "term": "finds you",
+      "corpus_freq": 40
+    },
+    {
+      "term": "finds you well",
+      "corpus_freq": 35
+    },
+    {
+      "term": "for greater",
+      "corpus_freq": 70
+    },
+    {
+      "term": "for individuals",
+      "corpus_freq": 60
+    },
+    {
+      "term": "for understanding",
+      "corpus_freq": 90
+    },
+    {
+      "term": "from that day",
+      "corpus_freq": 40
+    },
+    {
+      "term": "further research",
+      "corpus_freq": 80
+    },
+    {
+      "term": "future generations",
+      "corpus_freq": 70
+    },
+    {
+      "term": "generations to",
+      "corpus_freq": 60
+    },
+    {
+      "term": "genetic disorder",
+      "corpus_freq": 30
+    },
+    {
+      "term": "glimpse into",
+      "corpus_freq": 50
+    },
+    {
+      "term": "grateful for",
+      "corpus_freq": 70
+    },
+    {
+      "term": "gratitude for",
+      "corpus_freq": 65
+    },
+    {
+      "term": "has expressed",
+      "corpus_freq": 50
+    },
+    {
+      "term": "has shaped the",
+      "corpus_freq": 40
+    },
+    {
+      "term": "has sparked",
+      "corpus_freq": 35
+    },
+    {
+      "term": "have expressed",
+      "corpus_freq": 45
+    },
+    {
+      "term": "have important",
+      "corpus_freq": 70
+    },
+    {
+      "term": "heart pounding",
+      "corpus_freq": 30
+    },
+    {
+      "term": "help but feel",
+      "corpus_freq": 60
+    },
+    {
+      "term": "help but wonder",
+      "corpus_freq": 55
+    },
+    {
+      "term": "here are some",
+      "corpus_freq": 80
+    },
+    {
+      "term": "high-quality",
+      "corpus_freq": 70
+    },
+    {
+      "term": "highlights the importance",
+      "corpus_freq": 120
+    },
+    {
+      "term": "his legacy",
+      "corpus_freq": 40
+    },
+    {
+      "term": "hope this email",
+      "corpus_freq": 80
+    },
+    {
+      "term": "human spirit",
+      "corpus_freq": 50
+    },
+    {
+      "term": "i hope this",
+      "corpus_freq": 90
+    },
+    {
+      "term": "implications",
+      "corpus_freq": 100
+    },
+    {
+      "term": "implications for",
+      "corpus_freq": 95
+    },
+    {
+      "term": "important implications",
+      "corpus_freq": 110
+    },
+    {
+      "term": "important implications for",
+      "corpus_freq": 105
+    },
+    {
+      "term": "important to note",
+      "corpus_freq": 120
+    },
+    {
+      "term": "in a world of/where",
+      "corpus_freq": 80
+    },
+    {
+      "term": "in conclusion",
+      "corpus_freq": 100
+    },
+    {
+      "term": "in shaping",
+      "corpus_freq": 90
+    },
+    {
+      "term": "in summary",
+      "corpus_freq": 95
+    },
+    {
+      "term": "incident has",
+      "corpus_freq": 40
+    },
+    {
+      "term": "individuals to",
+      "corpus_freq": 70
+    },
+    {
+      "term": "insights into",
+      "corpus_freq": 125
+    },
+    {
+      "term": "interplay between",
+      "corpus_freq": 80
+    },
+    {
+      "term": "is a complex",
+      "corpus_freq": 70
+    },
+    {
+      "term": "is a draft",
+      "corpus_freq": 30
+    },
+    {
+      "term": "is a reminder",
+      "corpus_freq": 90
+    },
+    {
+      "term": "is a testament",
+      "corpus_freq": 80
+    },
+    {
+      "term": "is crucial for",
+      "corpus_freq": 110
+    },
+    {
+      "term": "is sure to",
+      "corpus_freq": 50
+    },
+    {
+      "term": "it's important",
+      "corpus_freq": 140
+    },
+    {
+      "term": "it is essential",
+      "corpus_freq": 130
+    },
+    {
+      "term": "it remains to",
+      "corpus_freq": 40
+    },
+    {
+      "term": "its potential",
+      "corpus_freq": 70
+    },
+    {
+      "term": "it’s crucial to",
+      "corpus_freq": 120
+    },
+    {
+      "term": "it’s important to note",
+      "corpus_freq": 130
+    },
+    {
+      "term": "it’s not about",
+      "corpus_freq": 50
+    },
+    {
+      "term": "it's about",
+      "corpus_freq": 50
+    },
+    {
+      "term": "knew that he",
+      "corpus_freq": 40
+    },
+    {
+      "term": "knew that i",
+      "corpus_freq": 35
+    },
+    {
+      "term": "knew that she",
+      "corpus_freq": 30
+    },
+    {
+      "term": "knew that they",
+      "corpus_freq": 25
+    },
+    {
+      "term": "known for his",
+      "corpus_freq": 40
+    },
+    {
+      "term": "known for its",
+      "corpus_freq": 35
+    },
+    {
+      "term": "language model",
+      "corpus_freq": 100
+    },
+    {
+      "term": "lay ahead",
+      "corpus_freq": 30
+    },
+    {
+      "term": "manage topic issues/problems",
+      "corpus_freq": 40
+    },
+    {
+      "term": "model, i",
+      "corpus_freq": 30
+    },
+    {
+      "term": "n't shake",
+      "corpus_freq": 40
+    },
+    {
+      "term": "natural world",
+      "corpus_freq": 50
+    },
+    {
+      "term": "nestled",
+      "corpus_freq": 30
+    },
+    {
+      "term": "new insights",
+      "corpus_freq": 100
+    },
+    {
+      "term": "new insights into",
+      "corpus_freq": 95
+    },
+    {
+      "term": "newfound",
+      "corpus_freq": 40
+    },
+    {
+      "term": "news article",
+      "corpus_freq": 30
+    },
+    {
+      "term": "not only ___ but also",
+      "corpus_freq": 80
+    },
+    {
+      "term": "our findings",
+      "corpus_freq": 70
+    },
+    {
+      "term": "our understanding",
+      "corpus_freq": 90
+    },
+    {
+      "term": "overall, i",
+      "corpus_freq": 50
+    },
+    {
+      "term": "overall, this",
+      "corpus_freq": 45
+    },
+    {
+      "term": "packs a punch/brings a punch",
+      "corpus_freq": 30
+    },
+    {
+      "term": "paper presents",
+      "corpus_freq": 40
+    },
+    {
+      "term": "paragraph",
+      "corpus_freq": 30
+    },
+    {
+      "term": "paragraph 1",
+      "corpus_freq": 25
+    },
+    {
+      "term": "paragraph 2",
+      "corpus_freq": 20
+    },
+    {
+      "term": "paving the way",
+      "corpus_freq": 80
+    },
+    {
+      "term": "perseverance",
+      "corpus_freq": 40
+    },
+    {
+      "term": "personal growth",
+      "corpus_freq": 70
+    },
+    {
+      "term": "personalized",
+      "corpus_freq": 60
+    },
+    {
+      "term": "potential applications",
+      "corpus_freq": 80
+    },
+    {
+      "term": "pounding in",
+      "corpus_freq": 30
+    },
+    {
+      "term": "prioritize",
+      "corpus_freq": 70
+    },
+    {
+      "term": "provide valuable",
+      "corpus_freq": 100
+    },
+    {
+      "term": "provide valuable insights",
+      "corpus_freq": 110
+    },
+    {
+      "term": "quality of life",
+      "corpus_freq": 80
+    },
+    {
+      "term": "raised concerns about",
+      "corpus_freq": 50
+    },
+    {
+      "term": "rare genetic",
+      "corpus_freq": 25
+    },
+    {
+      "term": "remember that",
+      "corpus_freq": 90
+    },
+    {
+      "term": "reminder",
+      "corpus_freq": 100
+    },
+    {
+      "term": "resilience",
+      "corpus_freq": 60
+    },
+    {
+      "term": "results provide",
+      "corpus_freq": 70
+    },
+    {
+      "term": "rich history",
+      "corpus_freq": 50
+    },
+    {
+      "term": "said, his",
+      "corpus_freq": 30
+    },
+    {
+      "term": "sense of peace",
+      "corpus_freq": 40
+    },
+    {
+      "term": "sense of purpose",
+      "corpus_freq": 60
+    },
+    {
+      "term": "serves as",
+      "corpus_freq": 80
+    },
+    {
+      "term": "several reasons",
+      "corpus_freq": 70
+    },
+    {
+      "term": "shake the feeling",
+      "corpus_freq": 40
+    },
+    {
+      "term": "shaping",
+      "corpus_freq": 100
+    },
+    {
+      "term": "shed light",
+      "corpus_freq": 110
+    },
+    {
+      "term": "shed light on",
+      "corpus_freq": 105
+    },
+    {
+      "term": "significant impact",
+      "corpus_freq": 120
+    },
+    {
+      "term": "significant impact on",
+      "corpus_freq": 115
+    },
+    {
+      "term": "significant role",
+      "corpus_freq": 130
+    },
+    {
+      "term": "significant role in",
+      "corpus_freq": 125
+    },
+    {
+      "term": "simple yet ___",
+      "corpus_freq": 40
+    },
+    {
+      "term": "societal",
+      "corpus_freq": 50
+    },
+    {
+      "term": "solace",
+      "corpus_freq": 30
+    },
+    {
+      "term": "solace in",
+      "corpus_freq": 25
+    },
+    {
+      "term": "standout",
+      "corpus_freq": 35
+    },
+    {
+      "term": "stark reminder",
+      "corpus_freq": 80
+    },
+    {
+      "term": "step-by-step",
+      "corpus_freq": 70
+    },
+    {
+      "term": "storytelling",
+      "corpus_freq": 40
+    },
+    {
+      "term": "stumbled upon",
+      "corpus_freq": 30
+    },
+    {
+      "term": "such as",
+      "corpus_freq": 150
+    },
+    {
+      "term": "sustainability",
+      "corpus_freq": 80
+    },
+    {
+      "term": "testament to",
+      "corpus_freq": 75
+    },
+    {
+      "term": "the effects of",
+      "corpus_freq": 90
+    },
+    {
+      "term": "the rise of",
+      "corpus_freq": 80
+    },
+    {
+      "term": "their understanding of",
+      "corpus_freq": 70
+    },
+    {
+      "term": "these challenges",
+      "corpus_freq": 80
+    },
+    {
+      "term": "they identified patterns",
+      "corpus_freq": 30
+    },
+    {
+      "term": "thick with",
+      "corpus_freq": 25
+    },
+    {
+      "term": "this email",
+      "corpus_freq": 100
+    },
+    {
+      "term": "this email finds",
+      "corpus_freq": 90
+    },
+    {
+      "term": "this paper presents",
+      "corpus_freq": 40
+    },
+    {
+      "term": "thought-provoking",
+      "corpus_freq": 70
+    },
+    {
+      "term": "tirelessly to",
+      "corpus_freq": 65
+    },
+    {
+      "term": "title: ``",
+      "corpus_freq": 20
+    },
+    {
+      "term": "to anyone looking",
+      "corpus_freq": 60
+    },
+    {
+      "term": "to consult",
+      "corpus_freq": 70
+    },
+    {
+      "term": "to consult with",
+      "corpus_freq": 65
+    },
+    {
+      "term": "to form the",
+      "corpus_freq": 40
+    },
+    {
+      "term": "to inspire",
+      "corpus_freq": 90
+    },
+    {
+      "term": "to mitigate the risk",
+      "corpus_freq": 50
+    },
+    {
+      "term": "to navigate",
+      "corpus_freq": 80
+    },
+    {
+      "term": "to the power",
+      "corpus_freq": 40
+    },
+    {
+      "term": "turn of events",
+      "corpus_freq": 30
+    },
+    {
+      "term": "unease",
+      "corpus_freq": 30
+    },
+    {
+      "term": "unwavering",
+      "corpus_freq": 70
+    },
+    {
+      "term": "unyielding",
+      "corpus_freq": 40
+    },
+    {
+      "term": "valuable insights",
+      "corpus_freq": 130
+    },
+    {
+      "term": "valuable insights into",
+      "corpus_freq": 125
+    },
+    {
+      "term": "was known for",
+      "corpus_freq": 40
+    },
+    {
+      "term": "wash over",
+      "corpus_freq": 25
+    },
+    {
+      "term": "well-being",
+      "corpus_freq": 90
+    },
+    {
+      "term": "when it comes to topic",
+      "corpus_freq": 100
+    },
+    {
+      "term": "which can lead",
+      "corpus_freq": 70
+    },
+    {
+      "term": "with a sense",
+      "corpus_freq": 80
+    },
+    {
+      "term": "world around",
+      "corpus_freq": 90
+    },
+    {
+      "term": "you well",
+      "corpus_freq": 110
+    },
+    {
+      "term": "es ist wichtig zu beachten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "es ist zu beachten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "darüber hinaus",
+      "corpus_freq": 0
+    },
+    {
+      "term": "im heutigen schnelllebigen welt",
+      "corpus_freq": 0
+    },
+    {
+      "term": "in der heutigen zeit",
+      "corpus_freq": 0
+    },
+    {
+      "term": "im zeitalter der",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zusammenfassend lässt sich sagen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zusammenfassend lässt sich festhalten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "abschließend lässt sich",
+      "corpus_freq": 0
+    },
+    {
+      "term": "lasst sich festhalten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eine vielzahl von",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eine breite palette an",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zahlreiche vorteile",
+      "corpus_freq": 0
+    },
+    {
+      "term": "spielt eine entscheidende rolle",
+      "corpus_freq": 0
+    },
+    {
+      "term": "spielt eine zentrale rolle",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eine entscheidende rolle",
+      "corpus_freq": 0
+    },
+    {
+      "term": "von entscheidender bedeutung",
+      "corpus_freq": 0
+    },
+    {
+      "term": "von großer bedeutung",
+      "corpus_freq": 0
+    },
+    {
+      "term": "nicht zu unterschätzen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "darf nicht unterschätzt werden",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eröffnet neue möglichkeiten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eröffnen neue möglichkeiten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "neue wege eröffnen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "den grundstein legen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "wegweisend",
+      "corpus_freq": 0
+    },
+    {
+      "term": "pionierarbeit",
+      "corpus_freq": 0
+    },
+    {
+      "term": "innovative lösungen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "nahtlos integriert",
+      "corpus_freq": 0
+    },
+    {
+      "term": "nahtlose integration",
+      "corpus_freq": 0
+    },
+    {
+      "term": "ganzheitlicher ansatz",
+      "corpus_freq": 0
+    },
+    {
+      "term": "ganzheitlich betrachtet",
+      "corpus_freq": 0
+    },
+    {
+      "term": "das potenzial voll ausschöpfen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "das volle potenzial",
+      "corpus_freq": 0
+    },
+    {
+      "term": "optimal nutzen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "effizienter gestalten",
+      "corpus_freq": 0
+    },
+    {
+      "term": "nachhaltig verbessern",
+      "corpus_freq": 0
+    },
+    {
+      "term": "signifikante verbesserung",
+      "corpus_freq": 0
+    },
+    {
+      "term": "erheblich verbessern",
+      "corpus_freq": 0
+    },
+    {
+      "term": "trägt dazu bei",
+      "corpus_freq": 0
+    },
+    {
+      "term": "dient dazu",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zielgerichtete",
+      "corpus_freq": 0
+    },
+    {
+      "term": "gezielt eingesetzt",
+      "corpus_freq": 0
+    },
+    {
+      "term": "in diesem kontext",
+      "corpus_freq": 0
+    },
+    {
+      "term": "vor diesem hintergrund",
+      "corpus_freq": 0
+    },
+    {
+      "term": "insbesondere hervorzuheben",
+      "corpus_freq": 0
+    },
+    {
+      "term": "hervorzuheben ist",
+      "corpus_freq": 0
+    },
+    {
+      "term": "es zeigt sich",
+      "corpus_freq": 0
+    },
+    {
+      "term": "es hat sich gezeigt",
+      "corpus_freq": 0
+    },
+    {
+      "term": "lässt sich feststellen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "ist von zentraler bedeutung",
+      "corpus_freq": 0
+    },
+    {
+      "term": "im weiteren verlauf",
+      "corpus_freq": 0
+    },
+    {
+      "term": "letzten endes",
+      "corpus_freq": 0
+    },
+    {
+      "term": "insgesamt betrachtet",
+      "corpus_freq": 0
+    },
+    {
+      "term": "alles in allem",
+      "corpus_freq": 0
+    },
+    {
+      "term": "robuste lösung",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zukunftssicher",
+      "corpus_freq": 0
+    },
+    {
+      "term": "zukunftsweisend",
+      "corpus_freq": 0
+    },
+    {
+      "term": "maßgeschneiderte",
+      "corpus_freq": 0
+    },
+    {
+      "term": "schlüsselfaktor",
+      "corpus_freq": 0
+    },
+    {
+      "term": "der schlüssel zum erfolg",
+      "corpus_freq": 0
+    },
+    {
+      "term": "herausforderung und chance",
+      "corpus_freq": 0
+    },
+    {
+      "term": "chancen und herausforderungen",
+      "corpus_freq": 0
+    },
+    {
+      "term": "eine win-win-situation",
+      "corpus_freq": 0
+    },
+    {
+      "term": "unverzichtbar",
+      "corpus_freq": 0
+    },
+    {
+      "term": "unausweichlich",
+      "corpus_freq": 0
+    },
+    {
+      "term": "revolutionieren",
+      "corpus_freq": 0
+    }
+  ]
+}

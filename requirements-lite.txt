@@ -1,0 +1,17 @@
+# --- core pipeline, no torch: enough for the openai detector, --advise,
+# --- features mode and the web UI (pangram_client / serve_academiccloud) ---
+spacy>=3.7              #   python -m spacy download en_core_web_sm
+pandas>=2.0
+openpyxl>=3.1
+numpy>=1.26
+tqdm>=4.66
+fastapi>=0.110
+uvicorn>=0.29
+requests>=2.31
+pylatexenc>=2.10        # robust LaTeX -> text (optional but recommended for fiction .tex)
+textstat>=0.7           # readability features (optional)
+# mcp>=1.2               # optional: MCP server for coding agents (python -m pangramlite mcp)
+# sentence-transformers>=3.0   # optional: --semantic coherence layer (~90 MB model on first use)
+
+# For the local roberta / binoculars detectors additionally install:
+#   torch transformers accelerate   (see requirements.txt)

@@ -1,0 +1,81 @@
+# Server deployment: prebuilt images from GHCR, GPU passthrough, Traefik.
+#
+# Prereqs on the server:
+#   - docker compose v2 + (for binoculars) nvidia-container-toolkit with a
+#     working `docker run --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi`
+#   - a Traefik instance that:
+#       * has an entrypoint named "websecure" and a cert resolver named
+#         "letsencrypt" (rename in the labels below if yours differ)
+#       * shares an external docker network named "proxy"
+#         (create with:  docker network create proxy)
+#
+# Deploy:
+#   IMAGE_TAG=latest-gpu docker compose -f docker-compose.server.yml up -d
+#   # web UI :  https://pangram.example.com
+#   # MCP    :  https://pangram.example.com/mcp   (streamable HTTP, for agents)
+#   # (IMAGE_TAG defaults to latest-gpu; use IMAGE_TAG=latest for the CPU image)
+#
+# First start with detector=binoculars downloads the Qwen2.5-0.5B pair
+# (~2 GB) into the hf-cache volume, then serves; a cold analyze takes a few
+# minutes once, then seconds.
+#
+# Detector, model and API configuration (including your key) lives in .env —
+# create it on the server from the template:  cp .env.example .env && chmod 600 .env
+
+name: pangramlite
+
+services:
+  pangramlite:
+    # NOTE: this file defaults to the -gpu image (CUDA torch). For the CPU
+    # image use IMAGE_TAG=latest ... -f docker-compose.server.yml.
+    image: ghcr.io/paprika27/pangram-lite:${IMAGE_TAG:-latest-gpu}
+    container_name: pangramlite
+    restart: unless-stopped
+    # detector + binoculars pair + API credentials come from .env
+    # (compose >= 2.24 required for required:false; older: use "- .env")
+    env_file:
+      - path: .env
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"     # Linux: reach LLM servers on the host
+    volumes:
+      - hf-cache:/data/hf                       # persists downloaded HF models
+      # - /srv/manuscripts:/data/manuscripts:ro # for analyze_files() over MCP
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks: [proxy, default]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      # ---------- web UI (container port 8000) ----------
+      - "traefik.http.routers.pangramlite.rule=Host(`pangram.example.com`)"
+      - "traefik.http.routers.pangramlite.entrypoints=websecure"
+      - "traefik.http.routers.pangramlite.tls.certresolver=letsencrypt"
+      - "traefik.http.services.pangramlite.loadbalancer.server.port=8000"
+      # ---------- MCP (container port 8001, same host under /mcp) ----------
+      - "traefik.http.routers.pangramlite-mcp.rule=Host(`pangram.example.com`) && PathPrefix(`/mcp`)"
+      - "traefik.http.routers.pangramlite-mcp.entrypoints=websecure"
+      - "traefik.http.routers.pangramlite-mcp.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.pangramlite-mcp.priority=100"
+      - "traefik.http.services.pangramlite-mcp.loadbalancer.server.port=8001"
+      # ---------- optional: password-protect the web UI AND /mcp ----------
+      #   htpasswd -nB admin  ->  put the hash below (escape $ as $$)
+      # - "traefik.http.middlewares.pangram-auth.basicauth.users=admin:$$2y$$05$$..."
+      # - "traefik.http.routers.pangramlite.middlewares=pangram-auth"
+      # - "traefik.http.routers.pangramlite-mcp.middlewares=pangram-auth"
+      # ---------- optional: expose MCP on its own subdomain instead -------
+      # (replace the two pangramlite-mcp routers above with)
+      # - "traefik.http.routers.pangramlite-mcp.rule=Host(`pangram-mcp.example.com`)"
+      # agent config URL is then https://pangram-mcp.example.com/mcp
+
+volumes:
+  hf-cache:
+
+networks:
+  proxy:
+    external: true

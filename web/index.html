@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pangram-lite</title>
+<style>
+  :root {
+    --bg: #fafaf8; --panel: #ffffff; --ink: #1c1c1c; --muted: #6b6b6b;
+    --accent: #0a7d5c; --border: #e3e3de;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 22px 24px 6px; }
+  h1 { margin: 0; font-size: 22px; }
+  .tagline { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 24px 70px; }
+  textarea { width: 100%; min-height: 170px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; background: var(--panel); }
+  textarea.drag { outline: 2px dashed var(--accent); }
+  .controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  select, button, input[type="file"]::file-selector-button { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 8px; font-size: 13px; color: var(--muted); min-height: 18px; }
+  #status.error { color: #b3261e; }
+  #results { margin-top: 20px; }
+  .cards { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 130px; }
+  .card .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .card .v { font-size: 19px; font-weight: 650; }
+  .gauge { height: 7px; border-radius: 4px; margin-top: 7px; position: relative;
+           background: linear-gradient(90deg, hsl(120,65%,50%), hsl(60,65%,50%), hsl(0,65%,50%)); }
+  .gauge i { position: absolute; top: -3px; width: 3px; height: 13px; background: #111; border-radius: 2px; }
+  #topsignals { margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
+  .toggles { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 16px; font-size: 13px; color: var(--muted); }
+  .toggles label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .segment h2 { font-size: 15px; margin: 14px 0 10px; }
+  .segment h2 small { color: var(--muted); font-weight: 400; }
+  .sentence { margin: 0 0 12px; }
+  .s-body { margin: 0; padding: 6px 9px; border-radius: 6px; }
+  mark.sp { border-radius: 3px; padding: 0 2px; }
+  .sp.ai_term  { background: #ffe4b5; }
+  .sp.ngram    { background: #e8d5f0; }
+  .sp.template { background: #d1ecf1; }
+  .sp.passive  { background: #c4ed9d; }
+  .sp.hedge    { background: #b3f5e6; }
+  .sp.adverb   { background: #c4e3f3; }
+  .sp.triad    { background: #f7ecb5; }
+  .sp.modal    { background: #ffd6e0; }
+  .sp.epistrophe { background: #cfd8f7; }
+  .sp.asyndeton { background: #e8d5c3; }
+  .sp.polysyndeton { background: #d5ecdf; }
+  .chips { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 20px; background: var(--chip, #f1f1ec); border: 1px solid var(--border); }
+  .chip.k-detector   { background: #1c1c1c; color: #fff; border-color: #1c1c1c; }
+  .chip.k-ai_term    { background: #ffe4b5; }
+  .chip.k-repetition { background: #e8d5f0; }
+  .chip.k-template   { background: #d1ecf1; }
+  .chip.k-structure  { background: #dce7f5; }
+  .chip.k-perplexity { background: #cfeee9; }
+  .chip.k-style      { background: #e2f2d9; }
+  .chip.k-rhythm     { background: #f1f1ec; }
+  .chip.k-semantic   { background: #efe3f7; }
+  p.flow { font-size: 16px; line-height: 1.75; margin: 0 0 14px; }
+  .fs { border-radius: 3px; padding: 0 1px; }
+  .advice { margin-top: 4px; font-size: 13px; color: #0a5c46; background: #e7f4ef; border: 1px solid #cfe7dd; border-radius: 6px; padding: 4px 9px; }
+  .opt { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+
+  /* --- metrics board: timeline, doc cards, histogram, reference --- */
+  #metrics { margin: 20px 0 4px; }
+  #metrics h3 { font-size: 15px; margin: 0 0 3px; }
+  .m-note { font-size: 12px; color: var(--muted); max-width: 900px; }
+  #timeline { display: flex; align-items: flex-end; gap: 1px; height: 58px; margin-top: 12px;
+              background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  #timeline .tl { flex: 1 1 0; min-width: 1px; border-radius: 1px 1px 0 0; }
+  #timeline .tl:hover { outline: 1px solid var(--ink); }
+  #tl-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .charts-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; margin-top: 14px; }
+  .m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 8px; flex: 2 1 460px; align-content: start; }
+  #histo-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+                padding: 10px 12px; flex: 1 1 330px; min-width: 300px; }
+  #histo-card .ml { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #histo-card select { margin: 6px 0 4px; max-width: 300px; }
+  #histo-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .m-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .m-card .ml { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); cursor: help; }
+  .m-card .mv { font-size: 18px; font-weight: 650; }
+  .badge { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 10px; margin-top: 4px; }
+  .badge.high { background: #fde7e9; color: #a6303a; }
+  .badge.low  { background: #e2ecfb; color: #2b5ea7; }
+  .badge.ctx  { background: #efefe9; color: #6b6b6b; }
+  .band { position: relative; height: 15px; margin-top: 7px; }
+  .band .axis { position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: var(--border); }
+  .band .zone { position: absolute; top: 5px; height: 5px; border-radius: 3px; background: #c9e8d6; }
+  .band .val  { position: absolute; top: 1px; width: 2px; height: 12px; background: var(--ink); border-radius: 1px; }
+  .band .mark { position: absolute; top: 3px; width: 2px; height: 9px; background: #b3261e; }
+  #ref-guide { margin-top: 16px; font-size: 13px; }
+  #ref-guide summary { cursor: pointer; font-weight: 600; }
+  #ref-guide h4 { margin: 14px 0 4px; font-size: 13px; }
+  #ref-guide table { border-collapse: collapse; width: 100%; }
+  #ref-guide th, #ref-guide td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  #ref-guide th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #ref-guide td.m { white-space: nowrap; font-weight: 600; }
+  #ref-guide .badge { margin: 0; }
+  .sentence.flash { animation: flash 1.8s ease-out; }
+  @keyframes flash { 0% { outline: 2px solid var(--accent); outline-offset: 3px; }
+                     100% { outline: 2px solid transparent; outline-offset: 3px; } }
+  #tip { position: fixed; z-index: 50; max-width: 340px; background: #1c1c1c; color: #fff;
+         font-size: 12px; line-height: 1.5; padding: 8px 11px; border-radius: 8px;
+         pointer-events: none; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #tip b { color: #9fe0c6; }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>pangram-lite</h1>
+  <p class="tagline">local, open, explainable AI-text analysis &mdash; shows <em>whether</em> text reads as
+  machine-generated and <em>why exactly</em>, per sentence. Signals, not proof.</p>
+</header>
+<main>
+  <textarea id="text" placeholder="Paste text here, or drop a .txt / .md / .tex file&hellip;"></textarea>
+  <div class="controls">
+    <select id="detector">
+      <option value="roberta">roberta &mdash; fast, CPU-ok (HC3 classifier)</option>
+      <option value="binoculars">binoculars &mdash; strongest zero-shot (GPU, 2&times;7B)</option>
+      <option value="perplexity">perplexity &mdash; local GGUF (weak verdict, good explanations)</option>
+      <option value="openai">openai-compatible API &mdash; cloud / LM Studio / vLLM</option>
+      <option value="features">features only &mdash; no verdict</option>
+    </select>
+    <select id="api-model" hidden title="model used by the openai detector"></select>
+    <button id="analyze" class="primary">Analyze</button>
+    <input type="file" id="file" accept=".txt,.md,.tex">
+    <button id="export-json" disabled>Export JSON</button>
+    <label class="opt"><input type="checkbox" id="advise"> rewrite suggestions <small>(needs an API, see README)</small></label>
+    <label class="opt"><input type="checkbox" id="grammar_only"> grammar only <small>(no spelling/style — proofreading pass)</small></label>
+    <label class="opt"><input type="checkbox" id="semantic"> semantic coherence <small>(optional dep; ~90&nbsp;MB model on first use)</small></label>
+    <select id="advisor-model" hidden title="model used for advice / grammar suggestions"></select>
+  </div>
+  <div id="status"></div>
+
+  <section id="results" hidden>
+    <div id="cards" class="cards"></div>
+    <div id="topsignals"></div>
+    <div id="metrics" hidden></div>
+    <div class="toggles">
+      <label><input type="checkbox" data-pref="flow"> flow view</label>
+      <label><input type="checkbox" data-pref="heat" checked> heat</label>
+      <label><input type="checkbox" data-pref="reasons" checked> reasons</label>
+      <label><input type="checkbox" data-pref="spans:ai_term" checked> AI terms</label>
+      <label><input type="checkbox" data-pref="spans:ngram" checked> repeated 3-grams</label>
+      <label><input type="checkbox" data-pref="spans:template" checked> template openers</label>
+      <label><input type="checkbox" data-pref="spans:passive" checked> passive</label>
+      <label><input type="checkbox" data-pref="spans:hedge" checked> hedging</label>
+      <label><input type="checkbox" data-pref="spans:adverb" checked> adverbs</label>
+      <label><input type="checkbox" data-pref="spans:triad" checked> rule-of-three</label>
+      <label><input type="checkbox" data-pref="spans:modal" checked> modals</label>
+      <label><input type="checkbox" data-pref="spans:epistrophe" checked> repeated endings</label>
+      <label><input type="checkbox" data-pref="spans:asyndeton" checked> asyndeton</label>
+      <label><input type="checkbox" data-pref="spans:polysyndeton" checked> polysyndeton</label>
+    </div>
+    <div id="output"></div>
+  </section>
+</main>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let lastReport = null;
+const prefs = { flow: false, heat: true, reasons: true,
+                spans: { ai_term: true, ngram: true, template: true,
+                         passive: true, hedge: true, adverb: true, triad: true,
+                         modal: true, epistrophe: true, asyndeton: true, polysyndeton: true } };
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+
+// --- model selection with availability check (/api/models, 5-min server cache) ---
+let modelsCache = null;
+async function loadModels() {
+  if (modelsCache) return modelsCache;
+  try { modelsCache = await (await fetch("/api/models")).json(); }
+  catch (e) { modelsCache = { available: false, reason: String(e), models: [], configured: {} }; }
+  return modelsCache;
+}
+function fillModelSelect(sel, d, cfgKey) {
+  const cfg = (d.configured || {})[cfgKey] || "";
+  sel.innerHTML = "";
+  const auto = document.createElement("option");
+  auto.value = "";
+  auto.textContent = cfg ? `server default (${cfg})` : "server default";
+  sel.appendChild(auto);
+  const models = d.models || [];
+  const ready = models.filter(m => (m.status || "ready") === "ready");
+  const busy = models.filter(m => m.status && m.status !== "ready");
+  for (const m of ready) {
+    const o = document.createElement("option");
+    o.value = m.id;
+    o.textContent = (m.name && m.name !== m.id) ? `${m.name} · ${m.id}` : m.id;
+    sel.appendChild(o);
+  }
+  for (const m of busy) {  // listed by the endpoint but not currently servable
+    const o = document.createElement("option");
+    o.value = m.id; o.textContent = `${m.name || m.id} — busy`; o.disabled = true;
+    sel.appendChild(o);
+  }
+  if (cfg) sel.value = cfg;                      // prefer server-configured model
+  if (sel.selectedIndex < 0) sel.value = "";     // configured model not in list
+  else if (!cfg && ready.length) sel.value = ready[0].id;  // else first available
+}
+async function syncModelSelects() {
+  const wantApi = $("detector").value === "openai";
+  const wantAdv = $("advise").checked;
+  $("api-model").hidden = !wantApi;
+  $("advisor-model").hidden = !wantAdv;
+  if (!wantApi && !wantAdv) return;
+  const d = await loadModels();
+  for (const sel of [$("api-model"), $("advisor-model")]) {
+    if (!d.available) {
+      sel.innerHTML = "";
+      const o = document.createElement("option");
+      o.value = ""; o.textContent = "model list unavailable"; o.disabled = true;
+      sel.appendChild(o);
+    }
+  }
+  if (d.available) {
+    if (wantApi) fillModelSelect($("api-model"), d, "detector_model");
+    if (wantAdv) fillModelSelect($("advisor-model"), d, "advisor_model");
+  }
+}
+function num(x, dp = 2) { return (x == null || Number.isNaN(x)) ? "\u2013" : Number(x).toFixed(dp); }
+function pct(x) { return (x == null || Number.isNaN(x)) ? "\u2013" : Math.round(x * 100) + "%"; }
+function heatColor(score, alpha = 0.22) {
+  if (score == null || Number.isNaN(score)) return "transparent";
+  const s = Math.max(0, Math.min(1, score));
+  return `hsla(${(1 - s) * 120},65%,50%,${alpha})`;
+}
+function scoreLabel(score) {
+  if (score == null || Number.isNaN(score)) return "no score";
+  const s = Math.max(0, Math.min(1, score));
+  return s >= .8 ? "very AI-like" : s >= .6 ? "AI-leaning" : s >= .4 ? "unclear" : s >= .2 ? "human-leaning" : "reads human";
+}
+function setStatus(msg, isError) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = isError ? "error" : "";
+}
+
+function card(k, v, extra) {
+  return `<div class="card"><div class="k">${esc(k)}</div><div class="v">${v}</div>${extra || ""}</div>`;
+}
+function gaugeHtml(score) {
+  if (score == null || Number.isNaN(score)) return "";
+  const s = Math.max(0, Math.min(1, score));
+  return `<div class="gauge"><i style="left:${(s * 100).toFixed(1)}%"></i></div>`;
+}
+
+// --- metric registry: one entry per reported metric, with interpretation ----
+// d: "high" = leans AI when high · "low" = leans AI when low · "ctx" = context.
+// band: [axisMin, axisMax, typicalLo, typicalHi] — the shaded zone is the
+// typical prose band; mark: a reference line (e.g. an official threshold).
+const METRICS = [
+  { k: "share_ai_leaning_sentences", src: "doc", l: "AI-leaning sentences", g: "Verdict", d: "high", pct: true,
+    what: "Share of sentences the detector scored at 0.6 or higher.",
+    why: "The verdict broken down. A few hot sentences are normal even in human text; a high share means the texture, not one outlier, is machine-flavoured.",
+    band: [0, 1, 0, 0.25] },
+  { k: "mean_perplexity", src: "meta", l: "Mean perplexity", g: "Detector", d: "low", fmt: 1,
+    what: "Average per-sentence perplexity under the scoring model.",
+    why: "How surprised the model is by the wording. LOW = predictable = machine-flavoured. Values are model-relative — only compare within a single run.",
+    band: null },
+  { k: "binoculars_score", src: "meta", l: "Binoculars score", g: "Detector", d: "low", fmt: 4,
+    what: "PPL(observer) / cross-perplexity(observer vs performer) — the raw ICML-2024 ratio, not mapped to 0–1.",
+    why: "Lower = more machine-like. The red tick is the official threshold (0.9013): below it, the paper's method says AI. Calibrate on your own genre before trusting it.",
+    band: [0.84, 0.96, 0.9013, 0.96], mark: 0.9013 },
+  { k: "burstiness", src: "doc", l: "Burstiness", g: "Rhythm & length", d: "low", fmt: 1,
+    what: "Standard deviation of sentence lengths, in words.",
+    why: "Humans alternate long and short sentences; LLMs write in steady, metronomic strokes. Low burstiness together with low perplexity is the classic machine signature.",
+    band: [0, 14, 4, 9] },
+  { k: "mean_sentence_length", src: "doc", l: "Mean sentence length", g: "Rhythm & length", d: "ctx", fmt: 1,
+    what: "Average words per sentence.",
+    why: "No verdict on its own — it is the baseline the rhythm flags are measured against. Very long, uniform sentences can indicate drafting by machine.",
+    band: [6, 34, 11, 25] },
+  { k: "avg_word_length", src: "doc", l: "Avg word length", g: "Vocabulary", d: "high", fmt: 2, sentToo: true,
+    what: "Mean word length in characters (document and per sentence).",
+    why: "Machine prose leans Latinate ('utilise', 'multifaceted', 'additionally'). High values suggest formal diction — also a genre trait, so compare against your own baseline.",
+    band: [3, 7.5, 4, 5.6] },
+  { k: "ttr", src: "doc", l: "Type–token ratio", g: "Vocabulary", d: "low", fmt: 2,
+    what: "Distinct words ÷ total words, document level.",
+    why: "Low TTR = the same vocabulary keeps recurring, which reads machine-flavoured next to repeated n-grams. TTR also falls naturally as texts get longer — compare texts of similar length.",
+    band: [0.25, 0.95, 0.42, 0.75] },
+  { k: "ai_term_density_per_100w", src: "doc", l: "AI-term density", g: "Repetition & templating", d: "high", fmt: 2,
+    what: "AI-flavoured phrases per 100 words (list in data/ai_terms.json).",
+    why: "The most direct signal: harvested LLM boilerplate ('delve into', 'it is important to note'). Only phrases occurring at least twice in your document are counted.",
+    band: [0, 4, 0, 0.5] },
+  { k: "ai_term_hits", src: "doc", l: "AI-term hits", g: "Repetition & templating", d: "high", fmt: 0,
+    what: "Total AI-flavoured phrase occurrences.",
+    why: "The raw count behind the density. Highlighted phrases in the text view show exactly what fired.",
+    band: null },
+  { k: "ngram_repeat_rate", src: "doc", l: "3-gram repetition rate", g: "Repetition & templating", d: "high", fmt: 3,
+    what: "Share of 3-word phrases that occur more than once in the document.",
+    why: "Humans repeat phrases too, but heavy 3-gram recycling is machine texture. The strongest cheap signal after AI terms.",
+    band: [0, 0.2, 0, 0.06] },
+  { k: "template_start_rate", src: "doc", l: "Templated openers", g: "Repetition & templating", d: "high", fmt: 3,
+    what: "Share of distinct 3-word sentence openers that repeat.",
+    why: "LLM sentences tend to start the same way ('The fact that…', 'It is worth…'). Repeated openers are highlighted per sentence.",
+    band: [0, 0.35, 0, 0.1] },
+  { k: "epistrophe_rate", src: "doc", l: "Repeated endings", g: "Repetition & templating", d: "high", fmt: 3,
+    what: "Share of distinct 2-word sentence closers that repeat.",
+    why: "The mirror of templated openers: '…in silence', '…and it matters'. Some repetition is deliberate rhetoric; uniformity of closers is machine rhythm.",
+    band: [0, 0.35, 0, 0.1] },
+  { k: "semantic_coherence_mean", src: "doc", l: "Mean coherence", g: "Semantic", d: "low", fmt: 2,
+    what: "Average cosine similarity between consecutive sentences (optional semantic layer).",
+    why: "Unusually HIGH, uniform coherence is a machine signature: LLMs rarely digress. Human prose changes subject more. Judge it together with coherence std — high mean AND low std is the flattest signature of all.",
+    band: [0.2, 1, 0.3, 0.7] },
+  { k: "semantic_coherence_std", src: "doc", l: "Coherence variance", g: "Semantic", d: "low", fmt: 2,
+    what: "Std of consecutive-sentence similarities — 'meaning burstiness'.",
+    why: "Humans alternate tight and loose sentence transitions; machine text transitions at machine-regular intervals. Low std + high mean coherence = the semantic twin of low burstiness.",
+    band: [0, 0.35, 0.1, 0.3] },
+  { k: "semantic_deviation_mean", src: "doc", l: "Mean deviation", g: "Semantic", d: "low", fmt: 2,
+    what: "Average distance (1 − cosine) between each sentence and the document's semantic centroid.",
+    why: "How tightly the whole segment stays on one theme. Very low = single-minded (LLM-like expository); higher = digressive, human. Genre matters: essays are tighter than fiction.",
+    band: [0, 0.7, 0.25, 0.6] },
+  { k: "n_words", src: "doc", l: "Words", g: "Context", d: "ctx", fmt: 0,
+    what: "Words in the segment.",
+    why: "Context for every rate and density on this board.",
+    band: null },
+  { k: "n_sentences", src: "doc", l: "Sentences", g: "Context", d: "ctx", fmt: 0,
+    what: "Sentences in the segment.",
+    why: "Context for every rate on this board.",
+    band: null },
+];
+
+// sentence-level metrics: histogram explorer + reference (features may be
+// conditional, so each appears only when present in the analysed text)
+const SENT_METRICS = [
+  { k: "score", l: "Sentence score", g: "Verdict", d: "high",
+    what: "AI-likelihood 0–1 per sentence. Perplexity backends emit raw perplexity instead — lower = more predictable.",
+    why: "Use it to find the worst offenders. Sentence-level scores are noisier than the document verdict: judge clusters, not single sentences." },
+  { k: "semantic_coherence", l: "Coherence (vs previous)", g: "Semantic", d: "low", fmt: 2,
+    what: "Cosine similarity to the previous sentence, from the optional semantic layer.",
+    why: "Very LOW = topic jump (the 'semantic' chip): often a good sign in fiction, a red flag in expository text. Uniformly HIGH across many sentences is the machine-flat signature.",
+    band: [0, 1, 0.3, 0.7] },
+  { k: "semantic_deviation", l: "Deviation (vs document)", g: "Semantic", d: "low", fmt: 2,
+    what: "Distance between this sentence and the document's semantic centroid.",
+    why: "HIGH = this sentence sits off-topic relative to the whole segment — a digression, or a pasted-in paragraph.",
+    band: [0, 0.7, 0.25, 0.6] },
+  { k: "n_words", l: "Sentence length", g: "Rhythm & length", d: "ctx", fmt: 0,
+    what: "Words in the sentence.",
+    why: "Outliers (±2σ from the document mean) are flagged as rhythm breaks. Uniform lengths = low burstiness = machine-flat rhythm.",
+    band: [1, 60, 8, 30] },
+  { k: "lexical_diversity", l: "Lexical diversity (root TTR)", g: "Vocabulary", d: "ctx", fmt: 2,
+    what: "Distinct words ÷ √words, per sentence — length-fair, so sentences of different sizes can be compared.",
+    why: "Read the SPREAD across sentences, not one value: uniformly high diversity sentence after sentence is machine-flat; variety is human.",
+    band: [0.8, 4.2, 1.8, 3.4] },
+  { k: "syllables_per_word", l: "Syllables / word", g: "Readability", d: "high", fmt: 2,
+    what: "Mean syllables per word.",
+    why: "Polysyllabic diction feeds the readability scores and correlates with the Latinate register LLMs favour.",
+    band: [1, 2.6, 1.3, 1.8] },
+  { k: "flesch_reading_ease", l: "Flesch Reading Ease", g: "Readability", d: "high", fmt: 1,
+    what: "0–100; higher = easier to read.",
+    why: "60–70 is plain English. Literary prose and dialogue legitimately score low — interpret against your genre, not a fixed target.",
+    band: [0, 100, 50, 80] },
+  { k: "flesch_kincaid_grade", l: "Flesch–Kincaid grade", g: "Readability", d: "high", fmt: 1,
+    what: "US school grade needed to read the sentence.",
+    why: "High grade = dense, formal syntax. Normal in academic text; in fiction, spikes flag purple prose — often LLM-injected.",
+    band: [0, 20, 6, 12] },
+  { k: "pos_pattern_ratio", l: "POS-pattern sharing", g: "Syntax", d: "high", fmt: 3,
+    what: "Share of sentences with the identical part-of-speech skeleton.",
+    why: "If 15%+ of sentences share this sentence's exact grammatical scaffold, generation is patterned. Flagged on the sentence itself.",
+    band: [0, 0.5, 0, 0.15] },
+  { k: "dep_depth", l: "Dependency depth", g: "Syntax", d: "ctx", fmt: 0,
+    what: "Depth of the deepest parse branch in the sentence.",
+    why: "Very deep = convoluted nesting; very uniform depths across sentences = machine-flat syntax. Read the spread, not one number.",
+    band: [2, 12, 4, 8] },
+  { k: "subordinate_clauses", l: "Subordinate clauses", g: "Syntax", d: "ctx", fmt: 0,
+    what: "Clausal dependents per sentence (advcl, ccomp, xcomp, acl, relcl, csubj).",
+    why: "Three or more in one sentence is layered, hypotactic syntax — fine in literary prose, but a favourite LLM register in expository text.",
+    band: [0, 6, 0, 3] },
+  { k: "passive_count", l: "Passive constructions", g: "Style", d: "high", fmt: 0,
+    what: "Count of be + past-participle constructions (incl. irregular participles).",
+    why: "Machines reach for the passive far more than humans. One per sentence is fine; recurring passives flatten agency — a hallmark of AI expository prose.",
+    band: [0, 3, 0, 1] },
+  { k: "hedge_count", l: "Hedges", g: "Style", d: "high", fmt: 0,
+    what: "Count of hedging words ('perhaps', 'seems', 'likely', 'could').",
+    why: "LLMs hedge to avoid commitment ('it could arguably suggest…'). Frequent hedging is a strong machine tell in expository text; in dialogue it can be voice.",
+    band: [0, 3, 0, 1] },
+  { k: "modal_count", l: "Speculative modals", g: "Style", d: "high", fmt: 0,
+    what: "Count of modal verbs (would, could, might, must, should, may, will, can…).",
+    why: "Speculative texture — 'this would allow', 'you could consider'. Two or more in one sentence is the LLM conditional-future cadence.",
+    band: [0, 4, 0, 1] },
+  { k: "adverb_count", l: "-ly adverbs", g: "Style", d: "high", fmt: 0,
+    what: "Count of -ly adverbs (non-adverbs like 'only' and 'family' are whitelisted).",
+    why: "'Starkly', 'profoundly', 'increasingly' — intensifying adverbs are how LLMs dress up plain statements. One is style; a shower is purple.",
+    band: [0, 4, 0, 1] },
+  { k: "triad_count", l: "Rule-of-three lists", g: "Rhetoric", d: "high", fmt: 0,
+    what: "Count of 'X, Y, and Z' constructions.",
+    why: "The single most recognisable LLM cadence: everything comes in threes. Legitimate in oratory; relentless threes = machine rhythm.",
+    band: [0, 3, 0, 1] },
+  { k: "polysyndeton_count", l: "Polysyndeton", g: "Rhetoric", d: "ctx", fmt: 0,
+    what: "Count of repeated-conjunction chains ('X and Y and Z').",
+    why: "Usually a HUMAN marker — deliberate, rhythmic, biblical. Flagged for attention, not accusation.",
+    band: [0, 3, 0, 1] },
+  { k: "asyndeton_count", l: "Asyndeton", g: "Rhetoric", d: "high", fmt: 0,
+    what: "Count of comma lists with no conjunction ('X, Y, Z').",
+    why: "The clipped list cadence. In fiction narration it is a common LLM tell ('sharp, fast, efficient'); in stylised prose it can be deliberate.",
+    band: [0, 3, 0, 1] },
+  { k: "ngram_repeat_count", l: "Repeated 3-grams", g: "Repetition & templating", d: "high", fmt: 0,
+    what: "How many 3-word phrases in this sentence recur elsewhere in the document.",
+    why: "Phrase-level recycling across sentences — machine texture. The repeated phrase is highlighted in the text view.",
+    band: [0, 3, 0, 0] },
+  { k: "template_count", l: "Shared openers", g: "Repetition & templating", d: "high", fmt: 0,
+    what: "How many sentences share this sentence's 3-word opener.",
+    why: "Two or more sentences starting identically = templated generation. The opener itself is highlighted.",
+    band: [0, 5, 0, 1] },
+  { k: "epistrophe_count", l: "Shared closers", g: "Repetition & templating", d: "high", fmt: 0,
+    what: "How many sentences share this sentence's last two words.",
+    why: "Uniform sentence endings are the mirror of templated openers — machine rhythm rather than anaphora-by-design.",
+    band: [0, 5, 0, 1] },
+  { k: "ai_term_count", l: "AI-term hits", g: "Repetition & templating", d: "high", fmt: 0,
+    what: "AI-flavoured phrases in this sentence (phrases that occur at least twice in the document).",
+    why: "The most direct sentence-level tell. Highlighted in the text view.",
+    band: [0, 3, 0, 0] },
+  { k: "punct_em_dash", l: "Em-dashes", g: "Punctuation", d: "ctx", fmt: 0,
+    what: "Count of em-dashes (— or --).",
+    why: "Two or more in one sentence is flagged as 'heavy em-dash use' — fashionable in LLM prose, but also in yours.",
+    band: null },
+  { k: "punct_semicolon", l: "Semicolons", g: "Punctuation", d: "ctx", fmt: 0,
+    what: "Count of semicolons.",
+    why: "Formal, balanced register. Frequent semicolons in casual prose suggest polishing.",
+    band: null },
+  { k: "punct_colon", l: "Colons", g: "Punctuation", d: "ctx", fmt: 0,
+    what: "Count of colons.",
+    why: "List-introducing, explanatory register — common in LLM expository output.",
+    band: null },
+];
+
+const ALL_BY_KEY = Object.fromEntries([...METRICS, ...SENT_METRICS].map(m => [m.k, m]));
+
+function fmtVal(v, m) {
+  if (v == null || Number.isNaN(v)) return "\u2013";
+  if (m.pct) return pct(v);
+  return Number(v).toFixed(m.fmt != null ? m.fmt : 2);
+}
+function badgeHtml(d) {
+  if (d === "high") return `<span class="badge high">▲ leans AI when high</span>`;
+  if (d === "low") return `<span class="badge low">▼ leans AI when low</span>`;
+  return `<span class="badge ctx">• context</span>`;
+}
+function tipHtml(m) {
+  const dir = m.d === "high" ? "<b>leans AI when HIGH</b>"
+    : m.d === "low" ? "<b>leans AI when LOW</b>"
+    : "<b>context — no verdict either way</b>";
+  return `<b>${m.l}</b><br>${dir}<br><br>${m.what}<br><br>${m.why}`;
+}
+// attribute-safe wrapper: dynamic parts must already be esc()'d
+function attr(s) { return String(s).replace(/"/g, "&quot;"); }
+function bandHtml(v, m) {
+  if (!m.band || v == null || Number.isNaN(v)) return "";
+  const [lo, hi, zl, zh] = m.band;
+  const x = (t) => Math.max(0, Math.min(1, (t - lo) / (hi - lo))) * 100;
+  const mark = m.mark != null
+    ? `<div class="mark" style="left:${x(m.mark).toFixed(1)}%" title="threshold ${m.mark}"></div>` : "";
+  return `<div class="band"><div class="axis"></div>` +
+    `<div class="zone" style="left:${x(zl).toFixed(1)}%;width:${(x(zh) - x(zl)).toFixed(1)}%"></div>` +
+    `${mark}<div class="val" style="left:${x(v).toFixed(1)}%"></div></div>`;
+}
+
+function scoreKind(seg) {
+  return ((seg.doc || {}).detector_meta || {}).sentence_score_kind || "p_ai";
+}
+
+function timelineHtml(seg) {
+  const sents = seg.sentences || [];
+  if (!sents.length) return "";
+  const kind = scoreKind(seg);
+  const scores = sents.map(s => s.score);
+  const isNum = (v) => typeof v === "number" && v === v;   // JSON-safe NaN/null check
+  const useLen = !scores.some(isNum);   // features mode: no detector scores
+  const vals = useLen ? sents.map(s => (s.features || {}).n_words) : scores;
+  let med = null;
+  if (!useLen && kind === "perplexity") {
+    const vs = scores.filter(isNum).sort((a, b) => a - b);
+    med = vs.length ? vs[Math.floor(vs.length / 2)] : null;
+  }
+  const domHi = useLen ? Math.max(1, ...vals.filter(isNum))
+    : kind === "perplexity" ? (med || 1) * 1.8 : 1;
+  const bars = sents.map((s, i) => {
+    const v = vals[i];
+    const ok = isNum(v);
+    const frac = ok ? Math.max(0.03, Math.min(1, v / (domHi || 1))) : 0;
+    const h = Math.max(3, frac * 44).toFixed(0);
+    const col = !ok ? "#e3e3de"
+      : useLen ? "rgba(10,125,92,.55)"
+      : kind === "perplexity" ? heatColor(1 - frac, 0.6)
+      : heatColor(v, 0.6);
+    const txt = useLen
+      ? `#${i + 1}: ${v == null ? "?" : v} words`
+      : kind === "perplexity"
+        ? `#${i + 1}: perplexity ${Number(v).toFixed(1)}` + (med ? ` \u00b7 doc median ${med.toFixed(1)}` : "") + (ok && frac < 0.4 ? " \u2014 very predictable" : "")
+        : `#${i + 1}: ${num(v)} \u2014 ${scoreLabel(v)}`;
+    return `<div class="tl" style="height:${h}px;background:${col}" data-si="${i}" data-tip="${attr(txt)}"></div>`;
+  }).join("");
+  const label = useLen
+    ? "Each bar = one sentence, in order (length in words — features mode has no detector scores). Uniform heights = flat rhythm."
+    : kind === "perplexity"
+      ? "Each bar = one sentence, in order. A LOW bar (red) is very predictable wording vs the document median — the machine-flat signature."
+      : "Each bar = one sentence, in order. Green = reads human, red = AI-leaning. Click a bar to jump to that sentence.";
+  return `<div id="timeline">${bars}</div><div id="tl-label">${label}</div>`;
+}
+
+function histogramSvg(vals, m, kind) {
+  const W = 360, H = 130, L = 8, R = 352, T = 14, B = 96;
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const isPai = kind === "p_ai";
+  const integer = !isPai && vals.every(v => Number.isInteger(v)) && max > min && (max - min) <= 16;
+  let domLo, domHi, edges = [];
+  if (isPai) { domLo = 0; domHi = 1; for (let i = 0; i <= 10; i++) edges.push(i / 10); }
+  else if (max === min) { domLo = min - 0.5; domHi = min + 0.5; edges = [domLo, domHi]; }
+  else if (integer) { domLo = min - 0.5; domHi = max + 0.5; for (let v = min; v <= max + 1; v++) edges.push(v - 0.5); }
+  else { domLo = min; domHi = max; const nb = 10; for (let i = 0; i <= nb; i++) edges.push(min + (max - min) * i / nb); }
+  const counts = new Array(edges.length - 1).fill(0);
+  for (const v of vals) {
+    let i = edges.findIndex((e, j) => j < edges.length - 1 && v >= e && v < edges[j + 1]);
+    if (i < 0) i = edges.length - 2;
+    counts[i]++;
+  }
+  const cmax = Math.max(...counts, 1);
+  const x = (t) => L + (t - domLo) / (domHi - domLo) * (R - L);
+  let bars = "";
+  for (let i = 0; i < counts.length; i++) {
+    if (!counts[i]) continue;
+    const h = Math.max(2, counts[i] / cmax * (B - T));
+    const x0 = x(edges[i]), x1 = x(edges[i + 1]);
+    const w = Math.max(1.5, x1 - x0 - (edges.length > 12 ? 0.6 : 1.5));
+    const fill = isPai ? heatColor((edges[i] + edges[i + 1]) / 2, 0.7) : "rgba(10,125,92,.75)";
+    const flo = Number(Number(edges[i]).toFixed(2)), fhi = Number(Number(edges[i + 1]).toFixed(2));
+    bars += `<rect x="${x0.toFixed(1)}" y="${(B - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" rx="1.5"><title>${flo} \u2013 ${fhi}: ${counts[i]} sentence(s)</title></rect>`;
+  }
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const fx = (t) => Number(Number(t).toFixed(2));
+  const loLbl = isPai ? 0 : fx(min), hiLbl = isPai ? 1 : fx(max);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img">` +
+    `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--border)"/>` +
+    `<line x1="${x(mean).toFixed(1)}" y1="${T}" x2="${x(mean).toFixed(1)}" y2="${B}" stroke="#1c1c1c" stroke-dasharray="3,3"><title>mean ${fx(mean)}</title></line>` +
+    `<text x="${x(mean).toFixed(1)}" y="${T - 4}" font-size="9" fill="#6b6b6b" text-anchor="middle">mean ${fx(mean)}</text>` +
+    bars +
+    `<text x="${L}" y="${H - 2}" font-size="9" fill="#6b6b6b">${loLbl}</text>` +
+    `<text x="${R}" y="${H - 2}" font-size="9" fill="#6b6b6b" text-anchor="end">${hiLbl}</text>` +
+    `</svg>`;
+}
+
+let histoMetric = null;
+function sentMetricOptions(seg) {
+  const feats = seg.sentences.map(s => s.features || {});
+  const has = (k) => feats.some(f => typeof f[k] === "number" && f[k] === f[k]);
+  const opts = [];
+  if (seg.sentences.some(x => typeof x.score === "number" && x.score === x.score)) {
+    const kind = scoreKind(seg);
+    opts.push({ k: "score", l: kind === "perplexity" ? "perplexity per sentence" : "detector score per sentence" });
+  }
+  for (const m of [...METRICS.filter(x => x.sentToo), ...SENT_METRICS.filter(x => x.k !== "score")]) {
+    if (has(m.k)) opts.push({ k: m.k, l: m.l });
+  }
+  return opts;
+}
+function drawHisto(seg) {
+  const el = $("histo"), note = $("histo-note");
+  if (!el) return;
+  let m, vals, kind = null;
+  if (histoMetric === "score") {
+    kind = scoreKind(seg);
+    vals = seg.sentences.map(s => s.score).filter(v => typeof v === "number" && v === v);
+    m = kind === "perplexity"
+      ? { l: "Perplexity per sentence", d: "low",
+          what: "How surprised the scoring model is by each sentence.",
+          why: "The dashed line is the mean. Bars far below the usual spread are the predictable, machine-flavoured sentences — the ones whose chips say 'very predictable'." }
+      : { l: "Detector score per sentence", d: "high",
+          what: "AI-likelihood, 0–1, per sentence.",
+          why: "Read the shape, not single bars: clusters of reddish bins mark the passages worth rewriting. Sentence scores are noisier than the document verdict." };
+  } else {
+    m = ALL_BY_KEY[histoMetric];
+    vals = m ? seg.sentences.map(s => (s.features || {})[histoMetric])
+      .filter(v => typeof v === "number" && v === v) : [];
+  }
+  if (!m || !vals.length) { el.innerHTML = ""; note.textContent = "No values for this metric."; return; }
+  el.innerHTML = histogramSvg(vals, m, kind);
+  note.innerHTML = `${badgeHtml(m.d)} ${esc(m.what)} ${esc(m.why)}`;
+}
+function refGuideHtml() {
+  const seen = new Set(), all = [];
+  for (const m of [...METRICS, ...SENT_METRICS]) if (!seen.has(m.k)) { seen.add(m.k); all.push(m); }
+  const groups = [];
+  for (const m of all) {
+    let g = groups.find(x => x.g === m.g);
+    if (!g) groups.push(g = { g: m.g, items: [] });
+    g.items.push(m);
+  }
+  return `<p class="m-note">Directions are heuristics for typical prose — genre overrides them, and heavily edited AI text converges with polished human text. Calibrate against your own drafts (README → <em>eval</em>).</p>` +
+    groups.map(g => `<h4>${esc(g.g)}</h4><table><thead><tr><th>Metric</th><th>Direction</th><th>What it is</th><th>Why it matters</th></tr></thead><tbody>` +
+      g.items.map(m => `<tr><td class="m">${esc(m.l)}</td><td>${badgeHtml(m.d)}</td><td>${esc(m.what)}</td><td>${esc(m.why)}</td></tr>`).join("") +
+      `</tbody></table>`).join("");
+}
+function buildMetricPanels(seg) {
+  const d = seg.doc || {};
+  const dm = d.detector_meta || {};
+  const src = (m) => m.src === "meta" ? dm[m.k] : d[m.k];
+  const grid = METRICS
+    .map(m => [m, src(m)])
+    .filter(([, v]) => v != null && v === v)
+    .map(([m, v]) =>
+      `<div class="m-card"><div class="ml" data-tip="${attr(tipHtml(m))}">${esc(m.l)}</div>` +
+      `<div class="mv">${fmtVal(v, m)}</div>${badgeHtml(m.d)}${bandHtml(v, m)}</div>`)
+    .join("");
+  const opts = sentMetricOptions(seg);
+  if (!opts.some(o => o.k === histoMetric)) histoMetric = opts.length ? opts[0].k : null;
+  const tl = timelineHtml(seg);
+  $("metrics").innerHTML =
+    `<h3>Scores, interpreted</h3>` +
+    `<div class="m-note">Hover any metric for what it measures and why it matters. The shaded zone on each card is the typical prose band — a rough heuristic, not a calibrated threshold (calibrate on your own text; signals, not proof). Click a timeline bar to jump to that sentence.</div>` +
+    tl +
+    `<div class="charts-row">` +
+    `<div id="metric-grid" class="m-grid">${grid}</div>` +
+    `<div id="histo-card"><div class="ml">Distribution across sentences</div>` +
+    `<select id="histo-metric">${opts.map(o => `<option value="${o.k}"${o.k === histoMetric ? " selected" : ""}>${esc(o.l)}</option>`).join("")}</select>` +
+    `<div id="histo"></div><div id="histo-note"></div></div>` +
+    `</div>` +
+    `<details id="ref-guide"><summary>Reading the scores — full reference</summary>${refGuideHtml()}</details>`;
+  $("metrics").hidden = !grid && !opts.length;
+  drawHisto(seg);
+}
+
+
+function sentenceBodyHtml(s) {
+  // highlight spans (offsets are relative to the sentence text)
+  const spans = [];
+  for (const [type, list] of Object.entries(s.spans || {})) {
+    if (prefs.spans[type]) for (const sp of list) spans.push({ start: sp.start, end: sp.end, label: sp.label, type });
+  }
+  spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  let body = "", last = 0;
+  for (const sp of spans) {
+    if (sp.start < last || sp.end > s.text.length) continue;
+    body += esc(s.text.slice(last, sp.start));
+    body += `<mark class="sp ${esc(sp.type)}" title="${esc(sp.label)}">${esc(s.text.slice(sp.start, sp.end))}</mark>`;
+    last = sp.end;
+  }
+  return body + esc(s.text.slice(last));
+}
+
+function sentenceHtml(s) {  // block view: sentence + reason chips + advice
+  const chips = (prefs.reasons && s.reasons && s.reasons.length)
+    ? `<div class="chips">${s.reasons.map((r, i) =>
+        `<span class="chip k-${esc(s.reason_kinds[i] || "style")}">${esc(r)}</span>`).join("")}</div>`
+    : "";
+  const advice = s.advice ? `<div class="advice">\u270e ${esc(s.advice)}</div>` : "";
+  const heat = prefs.heat ? ` style="background:${heatColor(s.score)}"` : "";
+  return `<div class="sentence" id="sent-${s.i}"><p class="s-body"${heat}>${sentenceBodyHtml(s)}</p>${chips}${advice}</div>`;
+}
+
+function flowHtml(seg) {  // Hemingway/Pangram-style continuous prose
+  // paragraphs were preserved by ingest (tidy): reconstruct them by offset
+  const paras = [];
+  let pos = 0;
+  for (const p of seg.text.split("\n\n")) {
+    paras.push({ start: pos, end: pos + p.length });
+    pos += p.length + 2;
+  }
+  return paras.map((pa) => {
+    const sents = seg.sentences.filter((s) => s.start >= pa.start && s.start < pa.end);
+    if (!sents.length) return "";
+    const inner = sents.map((s) => {
+      const heat = prefs.heat ? `background:${heatColor(s.score)};` : "";
+      const tip = (s.reasons || []).join(" | ");
+      return `<span class="fs" style="${heat}"${tip ? ` title="${esc(tip)}"` : ""}>${sentenceBodyHtml(s)}</span>`;
+    }).join(" ");
+    return `<p class="flow">${inner}</p>`;
+  }).join("");
+}
+
+function render(report) {
+  lastReport = report;
+  const seg = report.segments[0];
+  const d = seg.doc || {};
+  const dm = d.detector_meta || {};
+  const score = seg.doc_score;
+
+  // verdict cards: detector outputs only — every feature metric lives in the
+  // interpreted board below (with bands, badges and explanations)
+  const cards = [card("verdict", esc(scoreLabel(score)), gaugeHtml(score))];
+  if (d.share_ai_leaning_sentences != null) cards.push(card("AI-leaning sentences", esc(pct(d.share_ai_leaning_sentences))));
+  if (dm.mean_perplexity != null) cards.push(card("mean perplexity", esc(num(dm.mean_perplexity, 1))));
+  if (dm.binoculars_score != null) cards.push(card("binoculars score", esc(num(dm.binoculars_score, 4))));
+  $("cards").innerHTML = cards.join("");
+
+  const top = d.top_reasons ? Object.entries(d.top_reasons) : [];
+  $("topsignals").innerHTML = top.length
+    ? "Top signals: " + top.map(([k, v]) => `<span class="chip k-${esc(k)}">${esc(k)} \u00d7${v}</span>`).join(" ")
+    : "";
+
+  const head = `<h2>${esc(seg.name)} <small>\u00b7 ${esc(seg.source)} \u00b7 ` +
+    `${seg.sentences.length} sentences \u00b7 ${d.n_words || "?"} words</small></h2>`;
+  $("output").innerHTML = prefs.flow
+    ? `<div class="segment">${head}${flowHtml(seg)}</div>`
+    : `<div class="segment">${head}${seg.sentences.map(sentenceHtml).join("")}</div>`;
+
+  buildMetricPanels(seg);
+  $("results").hidden = false;
+  $("export-json").disabled = false;
+}
+
+async function analyze() {
+  const text = $("text").value.trim();
+  if (text.split(/\s+/).length < 10) { setStatus("Please paste at least ~10 words.", true); return; }
+  $("analyze").disabled = true;
+  setStatus("Analyzing\u2026 (the first run downloads the detector model)");
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, detector: $("detector").value, advise: $("advise").checked, advice_mode: $("grammar_only").checked ? "grammar" : "line",
+                             semantic: $("semantic").checked,
+                             api_model: $("api-model").value || null, advisor_model: $("advisor-model").value || null }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    render(data);
+    const adv = data.meta.advisor
+      ? ` \u00b7 advice: ${data.meta.advisor.n_suggestions} suggestion(s) via ${data.meta.advisor.model}`
+      : (data.meta.advisor_error ? ` \u00b7 advice failed: ${data.meta.advisor_error}` : "");
+    setStatus(`Done \u00b7 detector: ${data.meta.detector} \u00b7 ${data.meta.generated}${adv}`);
+  } catch (e) {
+    setStatus("Error: " + e.message, true);
+  } finally {
+    $("analyze").disabled = false;
+  }
+}
+
+$("analyze").addEventListener("click", analyze);
+$("detector").addEventListener("change", syncModelSelects);
+$("advise").addEventListener("change", syncModelSelects);
+syncModelSelects();  // populate model dropdowns on load (roberta is default, so usually hidden)
+$("text").addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyze();
+});
+
+// file picker + drag & drop (replaces the old fetch(path) hack, which only
+// worked if the .tex happened to sit inside the served directory)
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("text").value = await f.text();
+  setStatus(`Loaded ${f.name} (${f.size} bytes)`);
+});
+const ta = $("text");
+["dragover", "dragenter"].forEach((ev) => ta.addEventListener(ev, (e) => { e.preventDefault(); ta.classList.add("drag"); }));
+["dragleave", "drop"].forEach((ev) => ta.addEventListener(ev, (e) => { e.preventDefault(); ta.classList.remove("drag"); }));
+ta.addEventListener("drop", async (e) => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  ta.value = await f.text();
+  setStatus(`Loaded ${f.name} (${f.size} bytes)`);
+});
+
+$("export-json").addEventListener("click", () => {
+  if (!lastReport) return;
+  const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pangram-lite-report.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.querySelectorAll("[data-pref]").forEach((cb) => {
+  cb.addEventListener("change", () => {
+    const [kind, name] = cb.dataset.pref.split(":");
+    if (kind === "spans") prefs.spans[name] = cb.checked;
+    else prefs[kind] = cb.checked;
+    if (lastReport) render(lastReport);
+  });
+});
+
+// --- metrics board interactions ---
+// timeline bar -> jump to the sentence and flash it
+$("metrics").addEventListener("click", (e) => {
+  const bar = e.target.closest(".tl");
+  if (!bar) return;
+  const el = document.getElementById("sent-" + bar.dataset.si);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  } else {
+    $("output").scrollIntoView({ behavior: "smooth" });
+  }
+});
+// distribution explorer metric switch
+$("metrics").addEventListener("change", (e) => {
+  if (e.target.id === "histo-metric" && lastReport) {
+    histoMetric = e.target.value;
+    drawHisto(lastReport.segments[0]);
+  }
+});
+// hover explanations (event delegation — the board is re-rendered per analysis)
+const tip = $("tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest ? e.target.closest("[data-tip]") : null;
+  if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = t.dataset.tip;
+  tip.style.display = "block";
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + tip.offsetWidth > innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > innerHeight - 8) y = e.clientY - tip.offsetHeight - 14;
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+});
+</script>
+</body>
+</html>

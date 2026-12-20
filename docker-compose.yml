@@ -1,0 +1,79 @@
+# pangram-lite on a server (built from source).
+#
+# Detector, model and API configuration lives in .env (template: .env.example);
+# this file only describes structure. Copy the template if you don't have one:
+#   cp .env.example .env
+#
+#   docker compose up -d                    web UI  -> http://HOST:8000  (default detector from .env, or roberta)
+#   docker compose --profile mcp up -d      + MCP over HTTP -> http://HOST:8001/mcp
+#   docker compose --profile gpu build      build the CUDA image once
+#   docker compose --profile gpu up -d      web UI on the GPU image
+#
+# Analyze files on the server: drop them in ./manuscripts (mounted read-only
+# into the containers at /data/manuscripts) and let an agent call
+# analyze_files(["/data/manuscripts/..."]) over MCP.
+
+# x-env anchors the shared env_file wiring; services opt in via <<: *env
+# (YAML merge; keeps the "missing .env is fine" behaviour in one place).
+x-env: &env
+  env_file:
+    - path: .env
+      required: false   # compose >= 2.24; older: replace with "- .env"
+
+services:
+  web:
+    <<: *env
+    build:
+      context: .
+      target: cpu
+    image: pangramlite:latest
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux: reach LLM servers on the host
+    # manuscripts:
+    #   - ./manuscripts:/data/manuscripts:ro
+    restart: unless-stopped
+
+  # MCP endpoint for agents on other machines: point your agent's MCP config
+  # at http://HOST:8001/mcp  (streamable HTTP transport)
+  mcp:
+    <<: *env
+    image: pangramlite:latest
+    build:
+      context: .
+      target: cpu
+    profiles: ["mcp"]
+    command: python -m pangramlite mcp --transport http --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    # manuscripts:
+    #   - ./manuscripts:/data/manuscripts:ro
+    restart: unless-stopped
+
+  # Binoculars on the GPU — pick a pair that fits your VRAM in .env:
+  #   Qwen2.5-0.5B pair  ~2 GB   <- fits 8 GB
+  #   Qwen2.5-1.5B pair  ~6 GB   <- fits 8 GB, tighter
+  #   falcon-7b pair    ~28 GB   <- will NOT fit 8 GB
+  gpu:
+    <<: *env
+    image: pangramlite:gpu
+    build:
+      context: .
+      target: gpu
+    profiles: ["gpu"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf-cache:/data/hf          # persist downloaded models across restarts
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
