@@ -375,9 +375,10 @@ cp .env.example .env && chmod 600 .env   # then edit: key, detector, models
 
 ### Server deployment with Traefik (`docker-compose.server.yml`)
 
-One container behind your existing Traefik: web UI at the root host, MCP at
-`/mcp` on the same host, GPU passed through, models persisted in a volume.
-Edit the `image:` line and the `Host(...)` rules, then:
+Two containers from the same image, both configured by the single `.env`:
+the **web UI** at the root host (port 8000) and the **MCP endpoint** for
+agents under `/mcp` (port 8001), GPU passed through, models persisted in a
+shared volume. Edit the `image:` lines and the `Host(...)` rules, then:
 
 ```bash
 docker network create proxy        # if Traefik doesn't share one with this name yet

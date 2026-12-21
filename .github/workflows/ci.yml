@@ -194,6 +194,32 @@ jobs:
           cat /tmp/mcp.out
           grep -q 'get_metrics_reference' /tmp/mcp.out && echo "mcp smoke ok"
 
+      - name: smoke - MCP over streamable HTTP (the docker/traefik deployment path)
+        run: |
+          docker run -d --name pangram-mcp -p 8001:8001 pangramlite:ci \
+            python -m pangramlite mcp --transport http --host 0.0.0.0 --port 8001
+          RESP=""
+          CODE=""
+          for i in $(seq 1 30); do
+            RESP=$(curl -s -w '\n%{http_code}' -X POST http://127.0.0.1:8001/mcp \
+              -H 'Content-Type: application/json' \
+              -H 'Accept: application/json, text/event-stream' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}') || true
+            CODE=$(printf '%s' "$RESP" | tail -n1)
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 2
+          done
+          if [ "$CODE" != "200" ]; then
+            echo "::error::MCP http not ready, last HTTP $CODE, response:"
+            printf '%s\n' "$RESP"
+            docker logs pangram-mcp
+            exit 1
+          fi
+          printf '%s\n' "$RESP" | grep -q 'pangram-lite' \
+            || { echo "::error::no serverInfo in initialize response"; printf '%s\n' "$RESP"; exit 1; }
+          docker rm -f pangram-mcp >/dev/null
+          echo "mcp http smoke ok"
+
       - name: publish (main/tags only)
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6
